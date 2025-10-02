@@ -170,7 +170,10 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        GeneratorMap generator = new GeneratorMap(this.width, this.height);
+        int nbCols = this.width / spriteStore.getSpriteSize();
+        int nbRows = this.height / spriteStore.getSpriteSize();
+
+        GeneratorMap generator = new GeneratorMap(nbCols, nbRows);
         generator.generateMap();
         generator.addRandomWalls((width+height)/2);
         return generator.getMap();
