@@ -236,7 +236,7 @@ public interface IAnimated {
      * 
      * @param other L'objet (Fantome) avec lequel cet objet est entré en collision.
      */
-    void onCollisionWithFantome(IAnimated other);
+    void onCollisionWithGhost(IAnimated other);
 
     /*
      * Modifie l'état de cet objet lorsqu'il est entré en collision avec un objet représentant un pac-gomme.
@@ -244,7 +244,7 @@ public interface IAnimated {
      * 
      * @param other L'objet (pac-gomme) avec lequel cet objet est entré en collision.
      */
-    void onCollisionWithPacGomme(IAnimated other);
+    void onCollisionWithPacGum(IAnimated other);
 
     /**
      * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré de

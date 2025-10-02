@@ -408,6 +408,17 @@ public abstract class AbstractAnimated implements IAnimated {
      * (non-Javadoc)
      * 
      * @see 
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWith(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWith(IAnimated other) {
+        // TODO 
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see 
      * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacMan(fr.univartois.butinfo.r304.pacman.model.IAnimated)
      */
     @Override 
@@ -419,10 +430,10 @@ public abstract class AbstractAnimated implements IAnimated {
      * (non-Javadoc)
      * 
      * @see
-     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithFantome(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithGhost(fr.univartois.butinfo.r304.pacman.model.IAnimated)
      */
     @Override 
-    public void onCollisionWithFantome(IAnimated other) {
+    public void onCollisionWithGhost(IAnimated other) {
         // Par défaut, cette méthode ne fait rien.
     }
 
@@ -430,10 +441,10 @@ public abstract class AbstractAnimated implements IAnimated {
      * (non-Javadoc)
      * 
      * @see
-     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacGomme(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacGum(fr.univartois.butinfo.r304.pacman.model.IAnimated)
      */
     @Override 
-    public void onCollisionWithPacGomme(IAnimated other) {
+    public void onCollisionWithPacGum(IAnimated other) {
         // Par défaut, cette méthode ne fait rien.
     }
 
