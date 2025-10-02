@@ -406,6 +406,39 @@ public abstract class AbstractAnimated implements IAnimated {
 
     /*
      * (non-Javadoc)
+     * 
+     * @see 
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacMan(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithPacMan(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithFantome(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithFantome(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacGomme(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithPacGomme(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
      *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onDespawn()
      */
