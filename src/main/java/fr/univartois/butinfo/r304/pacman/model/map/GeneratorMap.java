@@ -11,10 +11,19 @@ public class GeneratorMap {
     private GameMap gameMap = new GameMap(21,19); //instance de GameMap avec la hauteur et la largeur
 
 
-    public void setCell(){
+    public void generateCells(){
         Sprite wall = new Sprite(
                 Bindings.createObjectBinding(       //crée un objet de type Sprite avec l'image mur
                         () -> new Image(getClass().getResource("/fr/univartois/butinfo/r304/pacman/sprites/wall.png").toExternalForm())
+                )
+        ) { @Override
+        public void destroy() {
+        }
+        };
+
+        Sprite path = new Sprite(
+                Bindings.createObjectBinding(       //crée un objet de type Sprite avec l'image chemin
+                        () -> new Image(getClass().getResource("/fr/univartois/butinfo/r304/pacman/sprites/path.png").toExternalForm())
                 )
         ) { @Override
         public void destroy() {
@@ -25,8 +34,8 @@ public class GeneratorMap {
         for(int x=0;x<gameMap.getWidth();x++){ //place des murs tout autour de la map
             for(int y=0;y<gameMap.getHeight();y++){
                 if (x == 0 || y == 0 || x == gameMap.getWidth() - 1 || y == gameMap.getHeight() - 1) {
-                    Cell cell = new Cell(new Wall(wall));
-                    gameMap.setAt(x, y, cell);
+                    Cell wallCell = new Cell(new Wall(wall));
+                    gameMap.setAt(x, y, wallCell);
                 }
             }
         }
@@ -55,6 +64,16 @@ public class GeneratorMap {
             int y = pos[1];
             Cell cell = new Cell(new Wall(wall));
             gameMap.setAt(x, y, cell);
+        }
+        for(int x=0;x<gameMap.getWidth();x++) { //place des murs tout autour de la map
+            for (int y = 0; y < gameMap.getHeight(); y++) {
+                Cell cell = gameMap.getAt(x, y); // récupère la cellule existante
+                if (cell == null) {
+                    // si la case est vide, on met un chemin
+                    Cell pathCell = new Cell(path);
+                    gameMap.setAt(x, y, pathCell);
+                    }
+            }
         }
 
     }
