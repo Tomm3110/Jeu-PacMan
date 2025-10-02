@@ -1,4 +1,14 @@
 # *Pac-Man* en JavaFX
+## Membres du groupe
+
+### Chef de groupe :
+
+- Tom BILLET
+
+### Membres : 
+- Wissem Nacer
+- Tom FIRMIN
+- Enzo Fantasia
 
 ## Description
 
@@ -319,7 +329,7 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |            |                                               |
+| Gestion des collisions spécifiques         |      X     | Tom BILLET                                    |
 | Représentation des pac-gommes              |            |                                               |
 | Représentation de Pac-Man                  |            |                                               |
 | Intégration de Pac-Man dans la partie      |            |                                               |
