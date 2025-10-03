@@ -213,7 +213,7 @@ public final class PacmanGame {
             spawnAnimated(ghost);
         }
 
-        //création du sprite pour le pac-gomme
+        //création du sprite pour le pacgum
         Sprite pacgum = new Sprite(
                 Bindings.createObjectBinding(() ->
                         new Image(getClass().getResource(
@@ -224,18 +224,18 @@ public final class PacmanGame {
             public void destroy() { }
         };
 
-        // ajout des PAC-GOMMES
+        // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
-        nbGums = emptyCells.size(); // mise à jour du compteur de pac-gommes
+        nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
         for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
             IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
 
-            // Positionne le pac-gum dans la cellule correspondante
+            // Positionne le pacgum dans la cellule correspondante
             gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
             gum.setY(cell.getRow() * spriteStore.getSpriteSize());
 
-            // Ajoute le pac-gum dans le jeu
+            // Ajoute le pacgum dans le jeu
             addAnimated(gum);
         }
     }
