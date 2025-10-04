@@ -6,7 +6,8 @@ public class Pacman extends AbstractAnimated{
     protected IntegerProperty pointDeVie;
     protected IntegerProperty score;
 
-    public PacMan(IntegerProperty pointDeVie, IntegerProperty score){
+    public Pacman(PacmanGame game, int x, int y, Sprite sprite, IntegerProperty pointDeVie, IntegerProperty score) {
+        super(game, x, y, sprite);
         this.pointDeVie = pointDeVie;
         this.score = score;
     }

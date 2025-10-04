@@ -19,6 +19,7 @@ package fr.univartois.butinfo.r304.pacman.model;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
+import javafx.beans.property.IntegerProperty;
 
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
@@ -69,7 +70,7 @@ public final class PacmanGame {
      * Le personnage du joueur.
      */
     // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
-    private IAnimated player;
+    private Pacman player;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -189,9 +190,15 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
-
         // TODO On crée le joueur sur la carte.
-        player = null;
+        List<String> imgPacman = new ArrayList<>();
+        imgPacman.add("closed");
+        imgPacman.add("half-open");
+        imgPacman.add("open");
+        Sprite pacmanSprite = spriteStore.getSprite(pacmanImages, 3);
+        IntegerProperty pointDeVie = new IntegerProperty(3);
+        IntegerProperty score = new IntegerProperty(0);
+        player = new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score);
         animatedObjects.add(player);
         spawnAnimated(player);
 
@@ -210,8 +217,8 @@ public final class PacmanGame {
      */
     private void initStatistics() {
         // TODO Lier les propriétés du joueur avec celles du contrôleur.
-        controller.bindLife(null);
-        controller.bindScore(null);
+        controller.bindLife(player.getPointDeVie());
+        controller.bindScore(player.getScore());
     }
 
     /**
