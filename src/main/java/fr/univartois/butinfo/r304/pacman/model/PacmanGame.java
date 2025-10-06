@@ -21,12 +21,15 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.beans.property.IntegerProperty;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
+import javafx.scene.image.Image;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -215,6 +218,32 @@ public final class PacmanGame {
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
+        }
+
+        //création du sprite pour le pacgum
+        Sprite pacgum = new Sprite(
+                Bindings.createObjectBinding(() ->
+                        new Image(getClass().getResource(
+                                "/fr/univartois/butinfo/r304/pacman/sprites/pacgum.png").toExternalForm())
+                )
+        ){
+            @Override
+            public void destroy() { }
+        };
+
+        // ajout des PACGUM
+        List<Cell> emptyCells = gameMap.getEmptyCells();
+        nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
+
+        for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
+            IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
+
+            // Positionne le pacgum dans la cellule correspondante
+            gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+            gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+
+            // Ajoute le pacgum dans le jeu
+            addAnimated(gum);
         }
     }
 

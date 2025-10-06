@@ -67,7 +67,7 @@ public class GeneratorMap {
             int row = 1 + (int)(Math.random() * (height - 2)); // évite les bords
             int col = 1 + (int)(Math.random() * (width - 2));
             Cell cell = gameMap.getAt(row, col);
-            if (cell.isEmpty()) {                  // on ne met un mur que si la case est vide
+            if (cell.isEmpty()) { // on ne met un mur que si la case est vide
                 gameMap.setAt(row, col, new Cell(new Wall(wall)));
             }
         }
