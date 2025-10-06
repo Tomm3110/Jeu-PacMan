@@ -330,13 +330,13 @@ PacmanController o-- "1" PacmanGame
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
 | Gestion des collisions spécifiques         |      X     | Tom BILLET                                    |
-| Représentation des pac-gommes              |            |                                               |
-| Représentation de Pac-Man                  |            |                                               |
-| Intégration de Pac-Man dans la partie      |            |                                               |
-| Représentation des fantômes                |            |                                               |
-| Intégration des fantômes dans la partie    |            |                                               |
-| Création de la carte du jeu                |            |                                               |
-| Ajout des pac-gommes sur la carte          |            |                                               |
+| Représentation des pac-gommes              |      X     | Tom BILLET                                    |
+| Représentation de Pac-Man                  |      X     | Enzo Fantasia                                 |
+| Intégration de Pac-Man dans la partie      |      X     | Enzo Fantasia                                 |
+| Représentation des fantômes                |      X     | Wissem Nacer                                  |
+| Intégration des fantômes dans la partie    |      X     | Wissem Nacer                                  |
+| Création de la carte du jeu                |      X     | Tom Firmin                                    |
+| Ajout des pac-gommes sur la carte          |      X     | Tom Firmin                                    |
 
 ### Jalon n°2 - TP n°4
 
