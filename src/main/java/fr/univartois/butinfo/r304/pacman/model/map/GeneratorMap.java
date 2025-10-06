@@ -34,7 +34,7 @@ public class GeneratorMap {
         return new Sprite(
                 Bindings.createObjectBinding(() ->
                         new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/sprites/" + name
+                                "/fr/univartois/butinfo/r304/pacman/view/sprites/" + name
                         ).toExternalForm())
                 )
         ) {

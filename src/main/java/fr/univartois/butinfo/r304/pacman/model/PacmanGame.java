@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
@@ -202,7 +204,16 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
         // TODO On crée le joueur sur la carte.
-        Sprite pacmanSprite = spriteStore.getSprite("open");
+        Sprite pacmanSprite = new Sprite(
+                Bindings.createObjectBinding(() ->
+                        new Image(getClass().getResource(
+                                "/fr/univartois/butinfo/r304/pacman/view/sprites/pacman/open.png").toExternalForm())
+                )
+        ) {
+            @Override
+            public void destroy() { }
+        };
+
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
         IntegerProperty score = new SimpleIntegerProperty();
@@ -211,10 +222,18 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        // On crée ensuite les fantômes sur la carte.
+        Sprite ghostsprite = new Sprite(
+                Bindings.createObjectBinding(() ->
+                        new Image(getClass().getResource(
+                                "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/blue/1.png").toExternalForm())
+                )
+        ) {
+            @Override
+            public void destroy() { }
+        };
         for (int i = 0; i < nbGhosts; i++) {
             // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
+            Fantomes ghost = new Fantomes(this, 0, 0, ghostsprite, null);
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
