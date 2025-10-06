@@ -202,7 +202,16 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
         // TODO On crée le joueur sur la carte.
-        Sprite pacmanSprite = spriteStore.getSprite("open");
+        Sprite pacmanSprite = new Sprite(
+                Bindings.createObjectBinding(() ->
+                        new Image(getClass().getResource(
+                                "/fr/univartois/butinfo/r304/pacman/view/sprites/pacman/open.png").toExternalForm())
+                )
+        ) {
+            @Override
+            public void destroy() { }
+        };
+
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
         IntegerProperty score = new SimpleIntegerProperty();
@@ -213,7 +222,7 @@ public final class PacmanGame {
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
+            // TODO Créez un fantôme en ut  ilisant votre implémentation.
             IAnimated ghost = null;
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
