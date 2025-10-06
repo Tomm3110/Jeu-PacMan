@@ -21,7 +21,7 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.beans.property.IntegerProperty;
-
+import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -207,8 +207,10 @@ public final class PacmanGame {
         imgPacman.add("half-open");
         imgPacman.add("open");
         Sprite pacmanSprite = spriteStore.getSprite(imgPacman, 3);
-        IntegerProperty pointDeVie = new IntegerProperty(3);
-        IntegerProperty score = new IntegerProperty(0);
+        IntegerProperty pointDeVie = new SimpleIntegerProperty();
+        pointDeVie.set(3);
+        IntegerProperty score = new SimpleIntegerProperty();
+        score.set(0);
         player = new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score);
         animatedObjects.add(player);
         spawnAnimated(player);
