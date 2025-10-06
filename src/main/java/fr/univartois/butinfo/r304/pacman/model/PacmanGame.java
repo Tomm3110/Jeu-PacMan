@@ -206,7 +206,7 @@ public final class PacmanGame {
         imgPacman.add("closed");
         imgPacman.add("half-open");
         imgPacman.add("open");
-        Sprite pacmanSprite = spriteStore.getSprite(imgPacman, 3);
+        Sprite pacmanSprite = spriteStore.getSprite(3,imgPacman);
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
         IntegerProperty score = new SimpleIntegerProperty();
