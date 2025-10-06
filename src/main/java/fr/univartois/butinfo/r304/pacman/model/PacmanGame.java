@@ -202,11 +202,7 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
         // TODO On crée le joueur sur la carte.
-        List<String> imgPacman = new ArrayList<>();
-        imgPacman.add("closed");
-        imgPacman.add("half-open");
-        imgPacman.add("open");
-        Sprite pacmanSprite = spriteStore.getSprite(3,imgPacman);
+        Sprite pacmanSprite = spriteStore.getSprite("open");
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
         IntegerProperty score = new SimpleIntegerProperty();
