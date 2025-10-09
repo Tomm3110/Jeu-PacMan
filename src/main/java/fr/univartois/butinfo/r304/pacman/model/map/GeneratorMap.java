@@ -56,19 +56,34 @@ public class GeneratorMap {
                 }
             }
         }
-    }
-
-    /**
-     * Génére n murs aléatoires sur la carte
-     * @param nbWalls : nombre de murs sur la map placés aléatoirement
-     */
-    public void addRandomWalls(int nbWalls) {
-        for (int i = 0; i < nbWalls; i++) {
-            int row = 1 + (int)(Math.random() * (height - 2)); // évite les bords
-            int col = 1 + (int)(Math.random() * (width - 2));
-            Cell cell = gameMap.getAt(row, col);
-            if (cell.isEmpty()) { // on ne met un mur que si la case est vide
+        // Lignes horizontales avec trous
+        int espaceLignes = 5;
+        for (int row = 2; row < height - 2; row += espaceLignes) {
+            int nbTrous = 1 + (int)(Math.random() * 2);
+            for (int col = 2; col < width - 2; col++) {
                 gameMap.setAt(row, col, new Cell(new Wall(wall)));
+            }
+            // on perce quelques trous
+            for (int t = 0; t < nbTrous; t++) {
+                int trou = 1 + (int)(Math.random() * (width - 2));
+                gameMap.setAt(row, trou, new Cell(path));
+            }
+        }
+
+        // Lignes verticales décalées
+        int espaceColonnes = 7;
+        for (int col = 2; col < width - 2; col += espaceColonnes) {
+            int nbTrous = 1 + (int)(Math.random() * 2);
+            for (int row = 2; row < height - 2; row++) {
+                // on saute les zones déjà proches des lignes horizontales
+                if (row % espaceLignes != 0) {
+                    gameMap.setAt(row, col, new Cell(new Wall(wall)));
+                }
+            }
+            // on perce des passages verticaux
+            for (int t = 0; t < nbTrous; t++) {
+                int trou = 1 + (int)(Math.random() * (height - 2));
+                gameMap.setAt(trou, col, new Cell(path));
             }
         }
     }
