@@ -183,7 +183,6 @@ public final class PacmanGame {
 
         GeneratorMap generator = new GeneratorMap(nbCols, nbRows);
         generator.generateMap();
-        generator.addRandomWalls((width+height)/2);
         return generator.getMap();
     }
 
@@ -233,7 +232,61 @@ public final class PacmanGame {
         };
         for (int i = 0; i < nbGhosts; i++) {
             // TODO Créez un fantôme en utilisant votre implémentation.
-            Fantomes ghost = new Fantomes(this, 0, 0, ghostsprite, null);
+            switch (i) {
+                case 0:
+                    ghostsprite = new Sprite(
+                            Bindings.createObjectBinding(() ->
+                                    new Image(getClass().getResource(
+                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/red/1.png").toExternalForm())
+                            )
+                    ) {
+                        @Override
+                        public void destroy() { }
+                    };
+                    break;
+                case 1:
+                    ghostsprite = new Sprite(
+                            Bindings.createObjectBinding(() ->
+                                    new Image(getClass().getResource(
+                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/pink/1.png").toExternalForm())
+                            )
+                    ) {
+                        @Override
+                        public void destroy() { }
+                    };
+                    break;
+                case 2:
+                    ghostsprite = new Sprite(
+                            Bindings.createObjectBinding(() ->
+                                    new Image(getClass().getResource(
+                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/blue/1.png").toExternalForm())
+                            )
+                    ) {
+                        @Override
+                        public void destroy() { }
+                    };
+                    break;
+                case 3:
+                    ghostsprite = new Sprite(
+                            Bindings.createObjectBinding(() ->
+                                    new Image(getClass().getResource(
+                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/orange/1.png").toExternalForm())
+                            )
+                    ) {
+                        @Override
+                        public void destroy() { }
+                    };
+                    break;
+                default:
+                    break;
+            }
+            Fantomes ghost = new Fantomes(
+                    this,
+                    0,
+                    0,
+                    ghostsprite,
+                    Fantomes.Couleur.values()[i]
+            );
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
@@ -243,7 +296,7 @@ public final class PacmanGame {
         Sprite pacgum = new Sprite(
                 Bindings.createObjectBinding(() ->
                         new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/sprites/pacgum.png").toExternalForm())
+                                "/fr/univartois/butinfo/r304/pacman/view/sprites/pacgum.png").toExternalForm())
                 )
         ){
             @Override
@@ -435,5 +488,4 @@ public final class PacmanGame {
         animation.stop();
         controller.gameOver(message);
     }
-
 }
