@@ -181,7 +181,7 @@ public final class PacmanGame {
         int nbCols = this.width / spriteStore.getSpriteSize();
         int nbRows = this.height / spriteStore.getSpriteSize();
 
-        GeneratorMap generator = new GeneratorMap(nbCols, nbRows);
+        GeneratorMap generator = new GeneratorMap(nbCols, nbRows, spriteStore);
         generator.generateMap();
         return generator.getMap();
     }
@@ -202,16 +202,8 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
-        // TODO On crée le joueur sur la carte.
-        Sprite pacmanSprite = new Sprite(
-                Bindings.createObjectBinding(() ->
-                        new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/view/sprites/pacman/open.png").toExternalForm())
-                )
-        ) {
-            @Override
-            public void destroy() { }
-        };
+        int n =0;
+        Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
 
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
@@ -221,65 +213,10 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        Sprite ghostsprite = new Sprite(
-                Bindings.createObjectBinding(() ->
-                        new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/blue/1.png").toExternalForm())
-                )
-        ) {
-            @Override
-            public void destroy() { }
-        };
+        String[] ghostColor = {"blue", "orange","pink","red"};
+        int l =0;
+        Sprite ghostsprite = spriteStore.getSprite("ghosts/"+ghostColor[l%4]+"/1" );
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-            switch (i) {
-                case 0:
-                    ghostsprite = new Sprite(
-                            Bindings.createObjectBinding(() ->
-                                    new Image(getClass().getResource(
-                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/red/1.png").toExternalForm())
-                            )
-                    ) {
-                        @Override
-                        public void destroy() { }
-                    };
-                    break;
-                case 1:
-                    ghostsprite = new Sprite(
-                            Bindings.createObjectBinding(() ->
-                                    new Image(getClass().getResource(
-                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/pink/1.png").toExternalForm())
-                            )
-                    ) {
-                        @Override
-                        public void destroy() { }
-                    };
-                    break;
-                case 2:
-                    ghostsprite = new Sprite(
-                            Bindings.createObjectBinding(() ->
-                                    new Image(getClass().getResource(
-                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/blue/1.png").toExternalForm())
-                            )
-                    ) {
-                        @Override
-                        public void destroy() { }
-                    };
-                    break;
-                case 3:
-                    ghostsprite = new Sprite(
-                            Bindings.createObjectBinding(() ->
-                                    new Image(getClass().getResource(
-                                            "/fr/univartois/butinfo/r304/pacman/view/sprites/ghosts/orange/1.png").toExternalForm())
-                            )
-                    ) {
-                        @Override
-                        public void destroy() { }
-                    };
-                    break;
-                default:
-                    break;
-            }
             Fantomes ghost = new Fantomes(
                     this,
                     0,
@@ -287,21 +224,13 @@ public final class PacmanGame {
                     ghostsprite,
                     Fantomes.Couleur.values()[i]
             );
+            l++;
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
             spawnAnimated(ghost);
         }
 
         //création du sprite pour le pacgum
-        Sprite pacgum = new Sprite(
-                Bindings.createObjectBinding(() ->
-                        new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/view/sprites/pacgum.png").toExternalForm())
-                )
-        ){
-            @Override
-            public void destroy() { }
-        };
+        Sprite pacgum = spriteStore.getSprite("pacgum");
 
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();

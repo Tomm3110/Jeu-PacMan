@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.map;
 
+import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.ObjectBinding;
@@ -11,37 +12,22 @@ public class GeneratorMap {
     private final int width;
     private final int height;
     private final GameMap gameMap;
+    private final ISpriteStore spriteStore;
 
     private final Sprite wall;
     private final Sprite path;
 
-    public GeneratorMap(int width, int height) {
+
+    public GeneratorMap(int width, int height, ISpriteStore spriteStore) {
         this.width = width;
         this.height = height;
+        this.spriteStore = spriteStore;
         this.gameMap = new GameMap(height, width);
 
-        this.wall = createSprite("wall.png");
-        this.path = createSprite("path.png");
+        this.wall = spriteStore.getSprite("wall");
+        this.path = spriteStore.getSprite("path");
     }
 
-
-    /**
-     *
-     * renvoie une image
-     * @param name : chemin ou mur
-     */
-    private Sprite createSprite(String name) {
-        return new Sprite(
-                Bindings.createObjectBinding(() ->
-                        new Image(getClass().getResource(
-                                "/fr/univartois/butinfo/r304/pacman/view/sprites/" + name
-                        ).toExternalForm())
-                )
-        ) {
-            @Override
-            public void destroy() { }
-        };
-    }
 
     /**
      * Génère une carte : murs sur les bords, chemins ailleurs.
