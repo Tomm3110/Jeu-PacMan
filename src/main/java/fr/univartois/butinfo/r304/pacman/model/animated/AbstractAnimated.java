@@ -412,7 +412,15 @@ public abstract class AbstractAnimated implements IAnimated {
      */
     @Override 
     public void onCollisionWith(IAnimated other) {
-        // TODO 
+        if (other instanceof Pacman) {
+            this.onCollisionWithPacMan(other);
+        }
+        else if (other instanceof PacGum) {
+            this.onCollisionWithPacGum(other);
+        }
+        else if (other instanceof Fantomes) {
+            this.onCollisionWithGhost(other);
+        }
     }
 
     /*
