@@ -213,21 +213,25 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        String[] ghostColor = {"blue", "orange","pink","red"};
-        int l =0;
-        Sprite ghostsprite = spriteStore.getSprite("ghosts/"+ghostColor[l%4]+"/1" );
+        String[] ghostColor = {"blue", "orange", "pink", "red"};
+
         for (int i = 0; i < nbGhosts; i++) {
+            // Création du sprite correspondant à la couleur du fantôme
+            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostColor[i % ghostColor.length] + "/1");
+
+            // Création du fantôme avec la couleur correspondante de l'enum
             Fantomes ghost = new Fantomes(
                     this,
                     0,
                     0,
-                    ghostsprite,
-                    Fantomes.Couleur.values()[i]
+                    ghostSprite,
+                    Fantomes.Couleur.values()[i % Fantomes.Couleur.values().length]
             );
-            l++;
+
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             spawnAnimated(ghost);
         }
+
 
         //création du sprite pour le pacgum
         Sprite pacgum = spriteStore.getSprite("pacgum");
