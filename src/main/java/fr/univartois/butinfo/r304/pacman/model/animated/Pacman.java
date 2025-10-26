@@ -28,7 +28,7 @@ public class Pacman extends AbstractAnimated{
     public void onCollisionWithPacGum(IAnimated other){
         // On regarde que l'objet est bien une Pac-Gomme & qu'il n'a pas déjà été consommé
         if(other instanceof PacGum pacGum && !pacGum.isDestroyed()){
-            this.score.set(this.score.getValue() - 1);
+            this.score.set(this.score.getValue() + 1);
             pacGum.setDestroyed(true);
             game.pacGumEaten(pacGum);
         }
