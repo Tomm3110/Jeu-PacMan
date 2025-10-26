@@ -28,7 +28,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -73,6 +73,11 @@ public final class PacmanGame {
      * La carte du jeu.
      */
     private GameMap gameMap;
+
+    /*
+     * Le générateur de map
+     */
+    private GeneratorMapInterface generatorMap;
 
     /**
      * Le personnage du joueur.
@@ -164,6 +169,14 @@ public final class PacmanGame {
         return height;
     }
 
+    /*
+     * permet de définir le génrateur de map 
+     */
+    public void setGeneratorMap(GeneratorMapInterface generatorMap) {
+        this.generatorMap = generatorMap;
+    }
+
+
     /**
      * Prépare une partie de Pac-Man avant qu'elle ne démarre.
      */
@@ -181,9 +194,8 @@ public final class PacmanGame {
         int nbCols = this.width / spriteStore.getSpriteSize();
         int nbRows = this.height / spriteStore.getSpriteSize();
 
-        GeneratorMap generator = new GeneratorMap(nbCols, nbRows, spriteStore);
-        generator.generateMap();
-        return generator.getMap();
+        generatorMap.generateMap(nbCols, nbRows, spriteStore);
+        return generatorMap.getMap();
     }
 
     /**
