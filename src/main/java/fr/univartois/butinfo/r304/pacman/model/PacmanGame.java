@@ -21,11 +21,16 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.BlinkyStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ClydeStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.FantomeStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.PinkyInkyStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
@@ -164,6 +169,10 @@ public final class PacmanGame {
         return height;
     }
 
+    public AbstractAnimated getPlayer() {
+        return player;
+    }
+
     /**
      * Prépare une partie de Pac-Man avant qu'elle ne démarre.
      */
@@ -202,7 +211,6 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
-        int n =0;
         Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
 
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
@@ -213,22 +221,32 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        String[] ghostColor = {"blue", "orange", "pink", "red"};
+        String[] ghostColor = {"red", "blue", "pink", "orange"};
+        Fantomes.Couleur[] couleurs = {
+            Fantomes.Couleur.ROUGE,
+            Fantomes.Couleur.BLEU,
+            Fantomes.Couleur.ROSE,
+            Fantomes.Couleur.ORANGE
+        };
+
+        FantomeStrategy[] strategies = {
+            new BlinkyStrategy(),
+            new ClydeStrategy(), 
+            new PinkyInkyStrategy(),
+            new BlinkyStrategy()
+        };
 
         for (int i = 0; i < nbGhosts; i++) {
-            // Création du sprite correspondant à la couleur du fantôme
-            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostColor[i % ghostColor.length] + "/1");
-
-            // Création du fantôme avec la couleur correspondante de l'enum
+            int colorIndex = i % ghostColor.length;
+            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostColor[colorIndex] + "/1");
             Fantomes ghost = new Fantomes(
                     this,
                     0,
                     0,
                     ghostSprite,
-                    Fantomes.Couleur.values()[i % Fantomes.Couleur.values().length]
+                    couleurs[colorIndex],
+                    strategies[colorIndex]
             );
-
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             spawnAnimated(ghost);
         }
 
@@ -421,4 +439,6 @@ public final class PacmanGame {
         animation.stop();
         controller.gameOver(message);
     }
+
+    
 }
