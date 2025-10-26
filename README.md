@@ -344,9 +344,9 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      | Strategy               |            |  Tom BILLET                                             |
+| Variantes de génération de labyrinthe      | Strategy  ?            |            |  Tom BILLET                                             |
 | Complétion d'un labyrinthe existant        | Decorator              |            |  Tom BILLET                                            |
-| Variantes de déplacement pour les fantômes | State                  |            |                                               |
+| Variantes de déplacement pour les fantômes | Strategy               |            |                                               |
 
 ### Jalon n°3 - TP n°5
 
