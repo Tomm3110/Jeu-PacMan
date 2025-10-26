@@ -20,6 +20,8 @@ import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -65,10 +67,11 @@ public final class PacmanApplication extends Application {
         controller.setStage(stage);
 
         // On crée ensuite le jeu, que l'on lie au contrôleur.
-        PacmanGame game = new PacmanGame(
-                GAME_WIDTH, GAME_HEIGHT, new SpriteStore(), NB_GHOSTS);
+        PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, new SpriteStore(), NB_GHOSTS);
         controller.setGame(game);
         game.setController(controller);
+        GeneratorMapInterface generator = new GeneratorMap();
+        game.setGeneratorMap(generator);
         game.prepare();
 
         // On peut maintenant afficher la scène et la fenêtre.

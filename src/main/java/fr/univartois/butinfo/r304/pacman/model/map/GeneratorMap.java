@@ -7,32 +7,23 @@ import javafx.beans.binding.ObjectBinding;
 import javafx.scene.image.Image;
 
 
-public class GeneratorMap {
+public class GeneratorMap implements GeneratorMapInterface {
 
-    private final int width;
-    private final int height;
-    private final GameMap gameMap;
-    private final ISpriteStore spriteStore;
-
-    private final Sprite wall;
-    private final Sprite path;
+    private GameMap gameMap;
 
 
-    public GeneratorMap(int width, int height, ISpriteStore spriteStore) {
-        this.width = width;
-        this.height = height;
-        this.spriteStore = spriteStore;
-        this.gameMap = new GameMap(height, width);
+    public GeneratorMap() {
 
-        this.wall = spriteStore.getSprite("wall");
-        this.path = spriteStore.getSprite("path");
     }
 
 
     /**
      * Génère une carte : murs sur les bords, chemins ailleurs.
      */
-    public void generateMap() {
+    public void generateMap(int width, int height, ISpriteStore spriteStore) {
+        this.gameMap = new GameMap(height, width);
+        Sprite wall = spriteStore.getSprite("wall");
+        Sprite path = spriteStore.getSprite("path");
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 if (row == 0 || row == height - 1 || col == 0 || col == width - 1) {
