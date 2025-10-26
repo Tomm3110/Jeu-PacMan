@@ -222,6 +222,30 @@ public interface IAnimated {
      */
     void onCollisionWith(IAnimated other);
 
+    /*
+     * Modifie l'état de cet objet lorsqu'il est entré en collision avec un objet représentant PacMan.
+     * L'appel de cette méthode garantit que les objets sont entrés en collision. 
+     * 
+     * @param other L'objet (PacMan) avec lequel cet objet est entré en collision. 
+     */
+    void onCollisionWithPacMan(IAnimated other);
+
+    /*
+     * Modifie l'état de cet objet lorsqu'il est entré en collision avec un objet représentant un Fantome. 
+     * L'appel de cette méthode garantit que les objets sont entrés en collision. 
+     * 
+     * @param other L'objet (Fantome) avec lequel cet objet est entré en collision.
+     */
+    void onCollisionWithGhost(IAnimated other);
+
+    /*
+     * Modifie l'état de cet objet lorsqu'il est entré en collision avec un objet représentant un pac-gomme.
+     * L'appel de cette méthode garantit que les objets sont entrés en collision. 
+     * 
+     * @param other L'objet (pac-gomme) avec lequel cet objet est entré en collision.
+     */
+    void onCollisionWithPacGum(IAnimated other);
+
     /**
      * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré de
      * l'affichage, sans toutefois être retiré du jeu.

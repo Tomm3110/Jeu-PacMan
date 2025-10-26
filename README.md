@@ -1,4 +1,14 @@
 # *Pac-Man* en JavaFX
+## Membres du groupe
+
+### Chef de groupe :
+
+- Tom BILLET
+
+### Membres : 
+- Wissem Nacer
+- Tom FIRMIN
+- Enzo Fantasia
 
 ## Description
 
@@ -321,22 +331,22 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |            |                                               |
-| Représentation des pac-gommes              |            |                                               |
-| Représentation de Pac-Man                  |            |                                               |
-| Intégration de Pac-Man dans la partie      |            |                                               |
-| Représentation des fantômes                |            |                                               |
-| Intégration des fantômes dans la partie    |            |                                               |
-| Création de la carte du jeu                |            |                                               |
-| Ajout des pac-gommes sur la carte          |            |                                               |
+| Gestion des collisions spécifiques         |      X     | Tom BILLET                                    |
+| Représentation des pac-gommes              |      X     | Tom BILLET                                    |
+| Représentation de Pac-Man                  |      X     | Enzo Fantasia                                 |
+| Intégration de Pac-Man dans la partie      |      X     | Enzo Fantasia                                 |
+| Représentation des fantômes                |      X     | Wissem Nacer                                  |
+| Intégration des fantômes dans la partie    |      X     | Wissem Nacer                                  |
+| Création de la carte du jeu                |      X     | Tom Firmin                                    |
+| Ajout des pac-gommes sur la carte          |      X     | Tom Firmin                                    |
 
 ### Jalon n°2 - TP n°4
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |                        |            |                                               |
-| Complétion d'un labyrinthe existant        |                        |            |                                               |
-| Variantes de déplacement pour les fantômes |                        |            |                                               |
+| Variantes de génération de labyrinthe      | Strategy  ?            |            |  Tom BILLET                                             |
+| Complétion d'un labyrinthe existant        | Decorator              |            |  Tom BILLET                                            |
+| Variantes de déplacement pour les fantômes | Strategy               |            |  Enzo Fantasia                                           |
 
 ### Jalon n°3 - TP n°5
 

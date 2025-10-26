@@ -406,6 +406,58 @@ public abstract class AbstractAnimated implements IAnimated {
 
     /*
      * (non-Javadoc)
+     * 
+     * @see 
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWith(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWith(IAnimated other) {
+        if (other instanceof Pacman) {
+            this.onCollisionWithPacMan(other);
+        }
+        else if (other instanceof PacGum) {
+            this.onCollisionWithPacGum(other);
+        }
+        else if (other instanceof Fantomes) {
+            this.onCollisionWithGhost(other);
+        }
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see 
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacMan(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithPacMan(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithGhost(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithGhost(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * fr.univartois.butinfo.r304.pacman.model.IAnimated#onCollisionWithPacGum(fr.univartois.butinfo.r304.pacman.model.IAnimated)
+     */
+    @Override 
+    public void onCollisionWithPacGum(IAnimated other) {
+        // Par défaut, cette méthode ne fait rien.
+    }
+
+    /*
+     * (non-Javadoc)
      *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onDespawn()
      */

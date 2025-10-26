@@ -18,13 +18,27 @@ package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
 import java.util.Random;
+import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.BlinkyStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ClydeStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.FantomeStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGum;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.PinkyInkyStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
+import javafx.scene.image.Image;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -65,11 +79,16 @@ public final class PacmanGame {
      */
     private GameMap gameMap;
 
+    /*
+     * Le générateur de map
+     */
+    private GeneratorMapInterface generatorMap;
+
     /**
      * Le personnage du joueur.
      */
     // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
-    private IAnimated player;
+    private Pacman player;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -155,6 +174,14 @@ public final class PacmanGame {
         return height;
     }
 
+    /*
+     * permet de définir le génrateur de map 
+     */
+    public void setGeneratorMap(GeneratorMapInterface generatorMap) {
+        this.generatorMap = generatorMap;
+    }
+
+
     /**
      * Prépare une partie de Pac-Man avant qu'elle ne démarre.
      */
@@ -169,8 +196,11 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-        return null;
+        int nbCols = this.width / spriteStore.getSpriteSize();
+        int nbRows = this.height / spriteStore.getSpriteSize();
+
+        generatorMap.generateMap(nbCols, nbRows, spriteStore);
+        return generatorMap.getMap();
     }
 
     /**
@@ -189,19 +219,63 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
+        Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
 
-        // TODO On crée le joueur sur la carte.
-        player = null;
+        IntegerProperty pointDeVie = new SimpleIntegerProperty();
+        pointDeVie.set(3);
+        IntegerProperty score = new SimpleIntegerProperty();
+        score.set(0);
+        player = new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score);
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        // On crée ensuite les fantômes sur la carte.
+        String[] ghostColor = {"red", "blue", "pink", "orange"};
+        Fantomes.Couleur[] couleurs = {
+            Fantomes.Couleur.ROUGE,
+            Fantomes.Couleur.BLEU,
+            Fantomes.Couleur.ROSE,
+            Fantomes.Couleur.ORANGE
+        };
+
+        FantomeStrategy[] strategies = {
+            new BlinkyStrategy(),
+            new ClydeStrategy(), 
+            new PinkyInkyStrategy(),
+            new BlinkyStrategy()
+        };
+
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
-            spawnAnimated(ghost);
+            int colorIndex = i % ghostColor.length;
+            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostColor[colorIndex] + "/1");
+            Fantomes ghost = new Fantomes(
+                    this,
+                    0,
+                    0,
+                    ghostSprite,
+                    couleurs[colorIndex],
+                    strategies[colorIndex]  // <-- AJOUT du paramètre strategy
+            );
+            
+        spawnAnimated(ghost);
+    }
+
+
+        //création du sprite pour le pacgum
+        Sprite pacgum = spriteStore.getSprite("pacgum");
+
+        // ajout des PACGUM
+        List<Cell> emptyCells = gameMap.getEmptyCells();
+        nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
+
+        for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
+            IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
+
+            // Positionne le pacgum dans la cellule correspondante
+            gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+            gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+
+            // Ajoute le pacgum dans le jeu
+            addAnimated(gum);
         }
     }
 
@@ -210,8 +284,8 @@ public final class PacmanGame {
      */
     private void initStatistics() {
         // TODO Lier les propriétés du joueur avec celles du contrôleur.
-        controller.bindLife(null);
-        controller.bindScore(null);
+        controller.bindLife(player.getPointDeVie());
+        controller.bindScore(player.getScore());
     }
 
     /**
@@ -282,6 +356,10 @@ public final class PacmanGame {
         int midX = animated.getX() + (animated.getWidth() / 2);
         int midY = animated.getY() + (animated.getHeight() / 2);
         return getCellAt(midX, midY);
+    }
+
+    public Pacman getPlayer() {
+        return player;
     }
 
     /**
@@ -375,4 +453,5 @@ public final class PacmanGame {
         controller.gameOver(message);
     }
 
+    
 }
