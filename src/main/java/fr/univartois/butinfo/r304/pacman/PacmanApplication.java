@@ -21,6 +21,7 @@ import java.io.IOException;
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorWallMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
@@ -70,7 +71,7 @@ public final class PacmanApplication extends Application {
         PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, new SpriteStore(), NB_GHOSTS);
         controller.setGame(game);
         game.setController(controller);
-        GeneratorMapInterface generator = new GeneratorMap();
+        GeneratorMapInterface generator = new GeneratorWallMap();
         game.setGeneratorMap(generator);
         game.prepare();
 
