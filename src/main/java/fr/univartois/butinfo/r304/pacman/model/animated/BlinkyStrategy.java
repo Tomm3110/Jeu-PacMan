@@ -20,11 +20,11 @@ public class BlinkyStrategy implements FantomeStrategy {
         
         // Se déplacer sur l'axe où la distance est la plus grande
         if (Math.abs(dx) > Math.abs(dy)) {
-            // Se déplacer horizontalement vers Pac-Man
+            // Se déplacer horizontalement
             fantome.setHorizontalSpeed(dx > 0 ? SPEED : -SPEED);
             fantome.setVerticalSpeed(0);
         } else {
-            // Se déplacer verticalement vers Pac-Man
+            // Se déplacer verticalement
             fantome.setVerticalSpeed(dy > 0 ? SPEED : -SPEED);
             fantome.setHorizontalSpeed(0);
         }
