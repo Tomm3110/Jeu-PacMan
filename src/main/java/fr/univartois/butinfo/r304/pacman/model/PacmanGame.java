@@ -174,12 +174,6 @@ public final class PacmanGame {
         return height;
     }
 
-<<<<<<< HEAD
-    public AbstractAnimated getPlayer() {
-        return player;
-    }
-
-=======
     /*
      * permet de définir le génrateur de map 
      */
@@ -188,7 +182,6 @@ public final class PacmanGame {
     }
 
 
->>>>>>> dev
     /**
      * Prépare une partie de Pac-Man avant qu'elle ne démarre.
      */
@@ -260,10 +253,11 @@ public final class PacmanGame {
                     0,
                     ghostSprite,
                     couleurs[colorIndex],
-                    strategies[colorIndex]
+                    strategies[colorIndex]  // <-- AJOUT du paramètre strategy
             );
-            spawnAnimated(ghost);
-        }
+            
+        spawnAnimated(ghost);
+    }
 
 
         //création du sprite pour le pacgum
@@ -362,6 +356,10 @@ public final class PacmanGame {
         int midX = animated.getX() + (animated.getWidth() / 2);
         int midY = animated.getY() + (animated.getHeight() / 2);
         return getCellAt(midX, midY);
+    }
+
+    public Pacman getPlayer() {
+        return player;
     }
 
     /**
