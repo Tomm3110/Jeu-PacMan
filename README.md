@@ -346,7 +346,7 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Variantes de génération de labyrinthe      | Strategy  ?            |            |  Tom BILLET                                             |
 | Complétion d'un labyrinthe existant        | Decorator              |            |  Tom BILLET                                            |
-| Variantes de déplacement pour les fantômes | Strategy               |            |                                               |
+| Variantes de déplacement pour les fantômes | Strategy               |            |  Enzo Fantasia                                           |
 
 ### Jalon n°3 - TP n°5
 
