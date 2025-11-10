@@ -1,5 +1,5 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.GhostState;
 
-public class GhostStateInterface {
-	
+public interface GhostStateInterface {
+	public void move(long delta);
 }
