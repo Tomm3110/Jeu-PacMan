@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.animated.ghosts;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 
@@ -11,8 +11,8 @@ public class BlinkyStrategy implements FantomeStrategy {
         // Récupérer les positions
         int ghostX = fantome.getX();
         int ghostY = fantome.getY();
-        int playerX = fantome.game.getPlayer().getX();
-        int playerY = fantome.game.getPlayer().getY();
+        int playerX = fantome.getGame().getPlayer().getX();
+        int playerY = fantome.getGame().getPlayer().getY();
         
         // Calculer les différences
         int dx = playerX - ghostX;

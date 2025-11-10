@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.animated.ghosts;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 
 /**
@@ -13,8 +13,8 @@ public class ClydeStrategy implements FantomeStrategy {
     public void move(Fantomes fantome, long delta) {
         int ghostX = fantome.getX();
         int ghostY = fantome.getY();
-        int playerX = fantome.game.getPlayer().getX();
-        int playerY = fantome.game.getPlayer().getY();
+        int playerX = fantome.getGame().getPlayer().getX();
+        int playerY = fantome.getGame().getPlayer().getY();
         double distance = Math.sqrt(
             Math.pow(playerX - ghostX, 2) + 
             Math.pow(playerY - ghostY, 2)
