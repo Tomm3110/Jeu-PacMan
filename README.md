@@ -335,8 +335,8 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------- | --------------------------------------------- |
 | Gestion des collisions spécifiques         |      X     | Tom BILLET                                    |
 | Représentation des pac-gommes              |      X     | Tom BILLET                                    |
-| Représentation de Pac-Man                  |      X     | Enzo Fantasia                                 |
-| Intégration de Pac-Man dans la partie      |      X     | Enzo Fantasia                                 |
+| Représentation de Pac-Man                  |      X     | Enzo FANTASIA                                 |
+| Intégration de Pac-Man dans la partie      |      X     | Enzo FANTASIA                                 |
 | Représentation des fantômes                |      X     | Wissem Nacer                                  |
 | Intégration des fantômes dans la partie    |      X     | Wissem Nacer                                  |
 | Création de la carte du jeu                |      X     | Tom Firmin                                    |
@@ -346,9 +346,9 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      | Strategy  ?            |            |  Tom BILLET                                             |
-| Complétion d'un labyrinthe existant        | Decorator              |            |  Tom BILLET                                            |
-| Variantes de déplacement pour les fantômes | Strategy               |            |  Enzo Fantasia                                           |
+| Variantes de génération de labyrinthe      | Strategy               |     X      |  Tom BILLET                                   |
+| Complétion d'un labyrinthe existant        | Decorator              |     X      |  Tom BILLET                                   |
+| Variantes de déplacement pour les fantômes | Strategy               |     X      |  Enzo FANTASIA                                |
 
 ### Jalon n°3 - TP n°5
 
@@ -361,7 +361,7 @@ PacmanController o-- "1" PacmanGame
 | Fantômes presque invulnérables             |                        |            |                                               |
 | Fantômes invulnérables                     |                        |            |                                               |
 | Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                                               |
+| Ajout des méga-gommes                      |    Aucun               |      X     |   Enzo FANTASIA & Tom FIRMIN                  |
 
 ### Jalon n°4 - TP n°6
 
