@@ -22,6 +22,13 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.BlinkyStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.ClydeStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.FantomeStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.PinkyInkyStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.gums.MegaGum;
+import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
