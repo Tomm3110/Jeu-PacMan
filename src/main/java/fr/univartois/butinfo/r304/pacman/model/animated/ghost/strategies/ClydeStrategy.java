@@ -1,5 +1,8 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.ghosts;
+package fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies;
+
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
+
 
 /**
  * Stratégie Clyde : alterne entre chasse et fuite.
