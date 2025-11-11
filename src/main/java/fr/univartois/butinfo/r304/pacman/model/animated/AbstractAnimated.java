@@ -18,7 +18,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.ghosts.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;

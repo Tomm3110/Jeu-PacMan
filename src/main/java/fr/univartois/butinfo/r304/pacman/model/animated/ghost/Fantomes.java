@@ -1,8 +1,9 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.ghosts;
+package fr.univartois.butinfo.r304.pacman.model.animated.ghost;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 
 public class Fantomes extends AbstractAnimated {
     private FantomeStrategy strategy;

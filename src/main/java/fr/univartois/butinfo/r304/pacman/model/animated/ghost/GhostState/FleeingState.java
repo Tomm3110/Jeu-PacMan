@@ -1,6 +1,6 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.GhostState;
+package fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 
 /*
  * implements GhostStateInterface for fleeing behavior, when pacman bite the ghost : flee faster than vulnerableState
@@ -8,7 +8,6 @@ import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 public class FleeingState implements GhostStateInterface{
 	Fantomes ghost;
 
-	@Override
 	public void move(Fantomes ghost, long delta) {
 		ghost.onStep(delta);
 	}
