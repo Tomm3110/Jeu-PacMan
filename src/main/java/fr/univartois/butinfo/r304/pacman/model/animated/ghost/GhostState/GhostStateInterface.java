@@ -12,6 +12,4 @@ public interface GhostStateInterface {
     void collideWithPacman(Fantomes ghost, PacmanGame game);
 
     String getSpriteIdentifier(Fantomes ghost);
-
-    default boolean timeOut() { return false; }
 }
