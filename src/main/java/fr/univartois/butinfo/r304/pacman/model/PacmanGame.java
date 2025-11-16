@@ -222,7 +222,7 @@ public final class PacmanGame {
         pointDeVie.set(3);
         IntegerProperty score = new SimpleIntegerProperty();
         score.set(0);
-        player = new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score);
+        player = new PacmanDecorator(new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score));
         animatedObjects.add(player);
         spawnAnimated(player);
 
