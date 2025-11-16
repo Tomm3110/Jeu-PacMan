@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.MegaGum;
@@ -456,6 +457,12 @@ public final class PacmanGame {
     public void megaGumEaten(IAnimated gum) {
         nbGums--;
         removeAnimated(gum);
+
+        for (IAnimated animated : animatedObjects) {
+            if (animated instanceof Fantomes) {
+                ((Fantomes) animated).setState(new VulnerableState());
+            }
+        }
 
         if (nbGums <= 0) {
             gameOver("YOU WIN!");
