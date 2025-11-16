@@ -25,6 +25,6 @@ public class FleeingState implements GhostStateInterface{
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/afraid";
+        return "ghosts/afraid/1";
     }
 }

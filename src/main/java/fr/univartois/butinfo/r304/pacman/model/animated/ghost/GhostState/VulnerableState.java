@@ -8,7 +8,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
  */
 public class VulnerableState implements GhostStateInterface{
     private long startTime;
-    private static final long DURATION = 10000;
+    private static final long DURATION = 7000;
 
     public VulnerableState() {
         this.startTime = System.currentTimeMillis();
@@ -30,6 +30,6 @@ public class VulnerableState implements GhostStateInterface{
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/vulnerable";
+        return "ghosts/afraid/1";
     }
 }

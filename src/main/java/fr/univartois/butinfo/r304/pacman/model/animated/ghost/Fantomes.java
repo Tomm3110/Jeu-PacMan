@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.ghost;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.*;
@@ -27,6 +28,13 @@ public class Fantomes extends AbstractAnimated {
         this.state = new InvulnerableState();
     }
 
+    @Override
+    public void onCollisionWith(IAnimated other) {
+        if (other instanceof fr.univartois.butinfo.r304.pacman.model.animated.Pacman) {
+            this.collideWithPacman();
+        }
+    }
+
     public static String getSpriteIdentifier(Couleur couleur) {
         return switch (couleur) {
             case ROUGE -> "ghosts/red/1";
@@ -47,6 +55,10 @@ public class Fantomes extends AbstractAnimated {
     public boolean onStep(long delta) {
         if (state != null) {
             state.move(this, delta);
+            Sprite newSprite = getGame().getSpriteStore().getSprite(state.getSpriteIdentifier(this));
+            if (newSprite != null && newSprite != this.getSprite()) {
+                this.spriteProperty().set(newSprite);
+            }
         }
         return super.onStep(delta);
     }

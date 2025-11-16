@@ -25,6 +25,6 @@ public class RecoveringState implements GhostStateInterface {
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/flashing"; // Sprite blanc/bleu alterné
+        return "ghosts/hurt/1";
     }
 }
