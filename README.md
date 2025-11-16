@@ -355,14 +355,14 @@ PacmanController o-- "1" PacmanGame
 ### Jalon n°3 - TP n°5
 
 | Fonctionnalité                       | Patron de Conception ? | Terminée ? | Auteur(s)                    |
-| ------------------------------------ | ---------------------- | ---------- | ---------------------------- |
+| ------------------------------------ |------------------------|------------|------------------------------|
 | Pac-Man vulnérable                   | Decorator/State        | X          | Wissem NACER / Enzo FANTASIA |
 | Pac-Man invulnérable                 | Decorator/State        | X          | Wissem NACER / Enzo FANTASIA |
-| Fantômes vulnérables                 |                        |            |                              |
-| Fantômes fuyants                     |                        |            |                              |
-| Fantômes presque invulnérables       |                        |            |                              |
-| Fantômes invulnérables               |                        |            |                              |
-| Réutilisation des fantômes existants |                        |            |                              |
+| Fantômes vulnérables                 | State                  | X          | Tom FIRMIN & Tom BILLET      |
+| Fantômes fuyants                     | State                  | X          | Tom FIRMIN & Tom BILLET      |
+| Fantômes presque invulnérables       | State                  | X          | Tom FIRMIN & Tom BILLET      |
+| Fantômes invulnérables               | State                  | X          | Tom FIRMIN & Tom BILLET      |
+| Réutilisation des fantômes existants |                        | X          | Tom FIRMIN & Tom BILLET      |
 | Ajout des méga-gommes                | Aucun                  | X          | Enzo FANTASIA & Tom FIRMIN   |
 
 ### Jalon n°4 - TP n°6
