@@ -57,7 +57,7 @@ public class Fantomes extends AbstractAnimated {
             state.move(this, delta);
             Sprite newSprite = getGame().getSpriteStore().getSprite(state.getSpriteIdentifier(this));
             if (newSprite != null && newSprite != this.getSprite()) {
-                this.spriteProperty().set(newSprite);
+                this.setSprite(newSprite);
             }
         }
         return super.onStep(delta);

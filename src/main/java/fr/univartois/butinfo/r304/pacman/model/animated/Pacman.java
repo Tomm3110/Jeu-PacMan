@@ -26,6 +26,10 @@ public class Pacman extends AbstractAnimated{
         return this.score;
     }
 
+    public IntegerProperty setScore(IntegerProperty score){
+        return score;
+    }
+
     // Collision avec une Pac-Gomme
     public void onCollisionWithPacGum(IAnimated other){
         // On regarde que l'objet est bien une Pac-Gomme & qu'il n'a pas déjà été consommé
