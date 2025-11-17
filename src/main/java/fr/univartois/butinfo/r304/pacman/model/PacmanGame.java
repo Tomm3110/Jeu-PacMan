@@ -469,6 +469,10 @@ public final class PacmanGame {
         }
     }
 
+    public void bonusEaten(IAnimated bonus){
+        removeAnimated(bonus);
+    }
+
     /**
      * Termine la partie lorsque le joueur est tué.
      */
