@@ -18,7 +18,7 @@ public class VulnerableState implements GhostStateInterface{
     @Override
     public void move(Fantomes ghost, long delta) {
         if (System.currentTimeMillis() - startTime > DURATION) {
-            ghost.setState(new InvulnerableState());
+            ghost.setState(new RecoveringState());
             return;
         }
         ghost.getStrategy().move(ghost, delta);
@@ -31,6 +31,6 @@ public class VulnerableState implements GhostStateInterface{
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/afraid/1";
+        return "ghosts/hurt/1";
     }
 }
