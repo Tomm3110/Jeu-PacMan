@@ -1,9 +1,13 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import java.util.Timer;
+import java.util.TimerTask;
+
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -64,6 +68,22 @@ public class Pacman extends AbstractAnimated{
     public void onCollisionWithCherry(IAnimated other){
         if(other instanceof Cherry cerise){
             this.pointDeVie.set(this.pointDeVie.getValue() + 1);
+            game.bonusEaten(cerise);
+        }
+    }
+
+    // Collision avec le bonus orange
+    public void onCollisionWithOrange(IAnimated other){
+        if(other instanceof Orange cerise){
+            game.setMultiplicateur(2.3);
+            Timer timer = new Timer();
+            // Creer un timer qui remettra la vitesse de base (dans le run) après les 5s
+            TimerTask task1 = new TimerTask() {
+                public void run() {
+                    game.setMultiplicateur(1);
+                }
+            };
+            timer.schedule(task1, 5000);
             game.bonusEaten(cerise);
         }
     }

@@ -24,6 +24,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -57,7 +58,10 @@ public final class PacmanGame {
     /**
      * La vitesse de déplacement du joueur (en pixels/s).
      */
-    public static final int DEFAULT_SPEED = 150;
+    public static int DEFAULT_SPEED = 150;
+
+    // le multiplicateur de la vitesse
+    public double multiplicateur = 1;
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -219,7 +223,9 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
+        int cellSize = spriteStore.getSpriteSize();
         Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
+        pacmanSprite.setWidth( (cellSize * 0.6));
 
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
@@ -265,12 +271,13 @@ public final class PacmanGame {
         Sprite megagum = spriteStore.getSprite("megagum");
         Sprite pomme = spriteStore.getSprite("bonus/apple");
         Sprite cerises = spriteStore.getSprite("bonus/cherries");
+        Sprite oranges = spriteStore.getSprite("bonus/orange");
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
         for (Cell cell : emptyCells) { // Crée un item pour chaque cellule vide et le positionne
-            int n = RANDOM.nextInt(1,105);
+            int n = RANDOM.nextInt(1,140);
             switch(n){
 
                 // Pour les MégaGum
@@ -295,6 +302,14 @@ public final class PacmanGame {
                     cherry.setX(cell.getColumn() * spriteStore.getSpriteSize());
                     cherry.setY(cell.getRow() * spriteStore.getSpriteSize());
                     addAnimated(cherry);
+                    break;
+
+                // Pour le bonus orange
+                case 102:
+                    IAnimated orange = new Orange(this, cell.getColumn(),cell.getRow(),oranges);
+                    orange.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    orange.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(orange);
                     break;
 
                 // Pour les PacGum
@@ -332,12 +347,16 @@ public final class PacmanGame {
         }
     }
 
+    public void setMultiplicateur(double multiplicateur){
+        this.multiplicateur = multiplicateur;
+    }
+
     /**
      * Déplace le personnage du joueur vers le haut.
      */
     public void moveUp() {
         stopMoving();
-        player.setVerticalSpeed(-DEFAULT_SPEED);
+        player.setVerticalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(270);
     }
 
@@ -346,7 +365,7 @@ public final class PacmanGame {
      */
     public void moveRight() {
         stopMoving();
-        player.setHorizontalSpeed(DEFAULT_SPEED);
+        player.setHorizontalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(0);
     }
 
@@ -355,7 +374,7 @@ public final class PacmanGame {
      */
     public void moveDown() {
         stopMoving();
-        player.setVerticalSpeed(DEFAULT_SPEED);
+        player.setVerticalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(90);
     }
 
@@ -364,7 +383,7 @@ public final class PacmanGame {
      */
     public void moveLeft() {
         stopMoving();
-        player.setHorizontalSpeed(-DEFAULT_SPEED);
+        player.setHorizontalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(180);
     }
 
