@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Bonus;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -261,14 +262,14 @@ public final class PacmanGame {
         //création du sprite pour le pacgum
         Sprite pacgum = spriteStore.getSprite("pacgum");
         Sprite megagum = spriteStore.getSprite("megagum");
-
+        Sprite bonus = spriteStore.getSprite("bonus/apple");
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
         for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
             int n = RANDOM.nextInt(1,101);
-            if(n >= 99){
+            if(n == 99){
                 IAnimated gum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
 
                 // Positionne le pacgum dans la cellule correspondante
@@ -277,6 +278,18 @@ public final class PacmanGame {
 
                 // Ajoute le pacgum dans le jeu
                 addAnimated(gum);
+            }
+            if(n == 100){
+                IAnimated bonuss = new Bonus(this, cell.getColumn(),cell.getRow(),bonus);
+
+                // Positionne le pacgum dans la cellule correspondante
+                double c = cell.getColumn() * spriteStore.getSpriteSize();
+                double r = cell.getRow() * spriteStore.getSpriteSize();
+                bonuss.setX(c);
+                bonuss.setY(r);
+
+                // Ajoute le pacgum dans le jeu
+                addAnimated(bonuss);
             }
             else{
                 IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
@@ -450,6 +463,15 @@ public final class PacmanGame {
     }
 
     /**
+     * Indique que le joueur a mangé une pac-gomme.
+     *
+     * @param gum La pac-gomme qui a été mangée.
+     */
+    public void bonusEaten(IAnimated gum) {
+        removeAnimated(gum);
+    }
+
+    /**
      * Indique que le joueur a mangé une méga-gomme.
      *
      * @param gum La méga-gomme qui a été mangée.
@@ -467,10 +489,6 @@ public final class PacmanGame {
         if (nbGums <= 0) {
             gameOver("YOU WIN!");
         }
-    }
-
-    public void bonusEaten(IAnimated bonus){
-        removeAnimated(bonus);
     }
 
     /**

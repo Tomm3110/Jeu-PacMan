@@ -7,11 +7,12 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Bonus extends AbstractAnimated{
 
-    protected Bonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public Bonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
-    public void onCollisionWithPacMan() {
+    @Override
+    public void onCollisionWithPacMan(IAnimated $other) {
         this.game.bonusEaten(this);
     }
 
