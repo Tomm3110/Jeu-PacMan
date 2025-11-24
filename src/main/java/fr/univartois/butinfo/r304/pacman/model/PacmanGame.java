@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
-import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Bonus;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -279,16 +279,17 @@ public final class PacmanGame {
                 // Ajoute le pacgum dans le jeu
                 addAnimated(gum);
             }
+            // Pour les bonus
             if(n == 100){
-                IAnimated bonuss = new Bonus(this, cell.getColumn(),cell.getRow(),bonus);
+                IAnimated bonuss = new Apple(this, (double) cell.getColumn(), (double) cell.getRow(),bonus);
 
-                // Positionne le pacgum dans la cellule correspondante
+                // Positionne le bonus dans la cellule correspondante
                 double c = cell.getColumn() * spriteStore.getSpriteSize();
                 double r = cell.getRow() * spriteStore.getSpriteSize();
                 bonuss.setX(c);
                 bonuss.setY(r);
 
-                // Ajoute le pacgum dans le jeu
+                // Ajoute le bonus dans le jeu
                 addAnimated(bonuss);
             }
             else{

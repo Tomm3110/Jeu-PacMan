@@ -5,17 +5,17 @@ import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
-public class Bonus extends AbstractAnimated{
-
-    public Bonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+public abstract class AbstractBonus extends AbstractAnimated {
+    
+    public AbstractBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
     @Override
-    public void onCollisionWithPacMan(IAnimated $other) {
+    public void onCollisionWithPacMan(IAnimated other) {
+        applyEffect();
         this.game.bonusEaten(this);
     }
 
-
-    
+    protected abstract void applyEffect();
 }

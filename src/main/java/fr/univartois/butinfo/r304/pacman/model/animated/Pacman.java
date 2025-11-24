@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -26,6 +27,10 @@ public class Pacman extends AbstractAnimated{
         return this.score;
     }
 
+    public void setScore(IntegerProperty score){
+        this.score = score;
+    }
+
     // Collision avec une Pac-Gomme
     public void onCollisionWithPacGum(IAnimated other){
         // On regarde que l'objet est bien une Pac-Gomme & qu'il n'a pas déjà été consommé
@@ -44,6 +49,13 @@ public class Pacman extends AbstractAnimated{
             if(this.pointDeVie.getValue() == 0){
                 game.playerIsDead();
             }
+        }
+    }
+    // Collision avec le bonus pomme
+    public void onCollisionWithApple(IAnimated other){
+        if(other instanceof Apple pomme){
+            this.score.set(this.score.getValue() + 100);
+            game.bonusEaten(pomme);
         }
     }
 }
