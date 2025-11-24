@@ -269,55 +269,41 @@ public final class PacmanGame {
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
-        for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
+        for (Cell cell : emptyCells) { // Crée un item pour chaque cellule vide et le positionne
             int n = RANDOM.nextInt(1,105);
-            if(n == 99){
-                IAnimated gum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
+            switch(n){
 
-                // Positionne le pacgum dans la cellule correspondante
-                gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                // Pour les MégaGum
+                case 99:
+                    IAnimated megaGum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
+                    megaGum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    megaGum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(megaGum);
+                    break;
 
-                // Ajoute le pacgum dans le jeu
-                addAnimated(gum);
-            }
+                // Pour le bonus pomme
+                case 100:
+                    IAnimated apple = new Apple(this, cell.getColumn(),cell.getRow(),pomme);
+                    apple.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    apple.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(apple);
+                    break;
 
-            // Pour le bonus pomme:
-            if(n == 100){
-                IAnimated bonuss = new Apple(this, cell.getColumn(),cell.getRow(),pomme);
+                // Pour le bonus cerise
+                case 101:
+                    IAnimated cherry = new Cherry(this, cell.getColumn(),cell.getRow(),cerises);
+                    cherry.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    cherry.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(cherry);
+                    break;
 
-                // Positionne le bonus dans la cellule correspondante
-                double c = cell.getColumn() * spriteStore.getSpriteSize();
-                double r = cell.getRow() * spriteStore.getSpriteSize();
-                bonuss.setX(c);
-                bonuss.setY(r);
-
-                // Ajoute le bonus dans le jeu
-                addAnimated(bonuss);
-            }
-
-            // Pour le bonus pomme:
-            if(n == 101){
-                IAnimated cerise = new Cherry(this, cell.getColumn(),cell.getRow(),cerises);
-
-                // Positionne le bonus dans la cellule correspondante
-                double c = cell.getColumn() * spriteStore.getSpriteSize();
-                double r = cell.getRow() * spriteStore.getSpriteSize();
-                cerise.setX(c);
-                cerise.setY(r);
-
-                // Ajoute le bonus dans le jeu
-                addAnimated(cerise);
-            }
-            else{
-                IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
-
-                // Positionne le pacgum dans la cellule correspondante
-                gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                gum.setY(cell.getRow() * spriteStore.getSpriteSize());
-
-                // Ajoute le pacgum dans le jeu
-                addAnimated(gum);
+                // Pour les PacGum
+                default:
+                    IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
+                    gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(gum);
+                    break;
             }
         }
     }
