@@ -367,13 +367,13 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
-| ---------------------------------------------------- | ---------------------- | ---------- | --------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |           |
-| Définition d'une seule instance quand c'est possible |                        |            |           |
-| Ajout des bonus (préciser lesquels)                  |                        |            |           |
-| Ajout des bonus multiples                            |                        |            |           |
-| Gestion des différents niveaux                       |                        |            |           |
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)  |
+| ---------------------------------------------------- | ---------------------- | ---------- | ---------- |
+| Définition d'un seul `SpriteStore`                   |       Singleton        |            | Tom BILLET |
+| Définition d'une seule instance quand c'est possible |                        |            |            |
+| Ajout des bonus (préciser lesquels)                  |                        |            |            |
+| Ajout des bonus multiples                            |                        |            |            |
+| Gestion des différents niveaux                       |                        |            |            |
 
 ### Jalon n°5 - TP n°7
 
