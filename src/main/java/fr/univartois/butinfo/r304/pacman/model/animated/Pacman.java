@@ -41,13 +41,10 @@ public class Pacman extends AbstractAnimated{
     }
 
     // Collision avec un Fantôme
-    public void onCollisionWithGhost(IAnimated other) {
-        // On regarde que l'objet est bien un Fantome
-        if(other instanceof Fantomes){
-            this.pointDeVie.set(this.pointDeVie.getValue() - 1);
-            if(this.pointDeVie.getValue() == 0){
-                game.playerIsDead();
-            }
+    public void takeDamage() {
+        this.pointDeVie.set(this.pointDeVie.getValue() - 1);
+        if (this.pointDeVie.get() == 0) {
+            game.playerIsDead();
         }
     }
 }

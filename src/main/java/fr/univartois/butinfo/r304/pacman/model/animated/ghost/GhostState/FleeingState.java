@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 
 /*
@@ -20,7 +21,7 @@ public class FleeingState implements GhostStateInterface{
     }
 
     @Override
-    public void collideWithPacman(Fantomes ghost, PacmanGame game) {
+    public void collideWithPacman(Fantomes ghost, PacmanGame game, Pacman pacman) {
     }
 
     @Override

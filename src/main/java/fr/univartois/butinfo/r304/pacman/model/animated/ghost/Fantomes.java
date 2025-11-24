@@ -3,6 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated.ghost;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.*;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
@@ -26,13 +27,6 @@ public class Fantomes extends AbstractAnimated {
         this.strategy = strategy;
         this.couleurOriginale = couleur;
         this.state = new InvulnerableState();
-    }
-
-    @Override
-    public void onCollisionWith(IAnimated other) {
-        if (other instanceof fr.univartois.butinfo.r304.pacman.model.animated.Pacman) {
-            this.collideWithPacman();
-        }
     }
 
     public static String getSpriteIdentifier(Couleur couleur) {
@@ -63,8 +57,15 @@ public class Fantomes extends AbstractAnimated {
         return super.onStep(delta);
     }
 
-    public void collideWithPacman() {
-        state.collideWithPacman(this, getGame());
+    @Override
+    public void onCollisionWith(IAnimated other) {
+        if (other instanceof Pacman) {
+            this.collideWithPacman((Pacman) other);
+        }
+    }
+
+    public void collideWithPacman(Pacman pacman) {
+        state.collideWithPacman(this, getGame(), pacman);
     }
 
     public void setState(GhostStateInterface newState) {

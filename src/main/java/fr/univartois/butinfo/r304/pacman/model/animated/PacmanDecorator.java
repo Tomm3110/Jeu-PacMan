@@ -36,7 +36,7 @@ public class PacmanDecorator extends Pacman {
     }
 
     @Override
-    public void onCollisionWithGhost(IAnimated other) {
+    public void takeDamage() {
         currentState.onDamage();
     }
     
