@@ -18,15 +18,16 @@ package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
 import java.util.Random;
-import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.MegaGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.PacmanDecorator;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.SuperState;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -35,8 +36,6 @@ import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
-import javafx.beans.binding.Bindings;
-import javafx.scene.image.Image;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.

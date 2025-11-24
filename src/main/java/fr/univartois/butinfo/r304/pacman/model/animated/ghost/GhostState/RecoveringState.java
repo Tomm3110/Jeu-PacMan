@@ -1,7 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 
 public class RecoveringState implements GhostStateInterface {
@@ -33,7 +33,7 @@ public class RecoveringState implements GhostStateInterface {
         if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
             return "ghosts/hurt/1";
         } else {
-            return "ghosts/afraid/1";
+            return "ghosts/afraid/2";
         }
     }
 }

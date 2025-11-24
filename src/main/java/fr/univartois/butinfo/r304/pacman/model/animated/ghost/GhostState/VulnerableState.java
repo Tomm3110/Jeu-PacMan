@@ -1,7 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 
 /*
@@ -9,6 +9,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
  */
 public class VulnerableState implements GhostStateInterface{
     private long startTime;
+    private static final long BLINK_INTERVAL = 200; // Clignote toutes les 200ms
     private static final long DURATION = 5000;
 
     public VulnerableState() {
@@ -31,6 +32,12 @@ public class VulnerableState implements GhostStateInterface{
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/hurt/1";
+        long elapsedTime = System.currentTimeMillis() - startTime;
+
+        if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
+            return "ghosts/hurt/1";
+        } else {
+            return "ghosts/hurt/2";
+        }
     }
 }

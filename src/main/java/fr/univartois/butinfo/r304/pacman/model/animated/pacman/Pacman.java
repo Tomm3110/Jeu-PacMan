@@ -1,14 +1,13 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.animated.pacman;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 import javafx.beans.property.IntegerProperty;
 
-public class Pacman extends AbstractAnimated{
+public class Pacman extends AbstractAnimated {
     protected IntegerProperty pointDeVie;
     protected IntegerProperty score;
 
@@ -17,6 +16,14 @@ public class Pacman extends AbstractAnimated{
         this.pointDeVie = pointDeVie;
         this.score = score;
     }
+
+    public static String getSpriteIdentifier(int frame) {
+        return switch (frame) {
+            case 1 -> "pacman/closed";
+            case 2 -> "pacman/half-open";
+            case 3 -> "pacman/open";
+            default -> "pacman/closed"; // Sécurité
+        };    }
 
     public IntegerProperty getPointDeVie(){
         return this.pointDeVie;

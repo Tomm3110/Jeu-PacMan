@@ -1,7 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 
 /*
@@ -9,7 +9,8 @@ import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
  */
 public class FleeingState implements GhostStateInterface{
     private long startTime;
-    private static final long MAX_DURATION = 5000; // 5 secondes max pour rentrer à la base
+    private static final long MAX_DURATION = 5000;
+    private static final long BLINK_INTERVAL = 200; // Clignote toutes les 200ms
     private static final int SPEED_MULTIPLIER = 3; // Le fantôme va 3x plus vite
 
     public FleeingState() {
@@ -41,6 +42,12 @@ public class FleeingState implements GhostStateInterface{
 
     @Override
     public String getSpriteIdentifier(Fantomes ghost) {
-        return "ghosts/afraid/1";
+        long elapsedTime = System.currentTimeMillis() - startTime;
+
+        if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
+            return "ghosts/afraid/1";
+        } else {
+            return "ghosts/afraid/2";
+        }
     }
 }

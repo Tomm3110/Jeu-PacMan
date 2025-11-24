@@ -2,8 +2,8 @@ package fr.univartois.butinfo.r304.pacman.model.animated.ghost;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.*;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
@@ -29,13 +29,14 @@ public class Fantomes extends AbstractAnimated {
         this.state = new InvulnerableState();
     }
 
-    public static String getSpriteIdentifier(Couleur couleur) {
-        return switch (couleur) {
-            case ROUGE -> "ghosts/red/1";
-            case BLEU -> "ghosts/blue/1";
-            case ORANGE -> "ghosts/orange/1";
-            case ROSE -> "ghosts/pink/1";
+    public static String getSpriteIdentifier(Couleur couleur, int frame) {
+        String colorName = switch (couleur) {
+            case ROUGE -> "red";
+            case BLEU -> "blue";
+            case ORANGE -> "orange";
+            case ROSE -> "pink";
         };
+        return "ghosts/" + colorName + "/" + frame;
     }
 
     @Override
@@ -72,21 +73,9 @@ public class Fantomes extends AbstractAnimated {
         this.state = newState;
     }
 
-    public FantomeStrategy getStrategy() { return strategy; }
-
     public Couleur getCouleurOriginale() { return couleurOriginale; }
 
-    public Couleur getCouleur() {
-        return couleur;
-    }
-
-    public void setCouleur(Couleur couleur) {
-        this.couleur = couleur;
-    }
-
-    public void setStrategy(FantomeStrategy strategy) {
-        this.strategy = strategy;
-    }
+    public FantomeStrategy getStrategy() { return strategy; }
 
     public int getOriginalX() {
         return originalX;
