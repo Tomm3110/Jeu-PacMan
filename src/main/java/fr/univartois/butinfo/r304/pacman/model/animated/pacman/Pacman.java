@@ -1,14 +1,13 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.animated.pacman;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 import javafx.beans.property.IntegerProperty;
 
-public class Pacman extends AbstractAnimated{
+public class Pacman extends AbstractAnimated {
     protected IntegerProperty pointDeVie;
     protected IntegerProperty score;
 
@@ -18,12 +17,24 @@ public class Pacman extends AbstractAnimated{
         this.score = score;
     }
 
+    public static String getSpriteIdentifier(int frame) {
+        return switch (frame) {
+            case 1 -> "pacman/closed";
+            case 2 -> "pacman/half-open";
+            case 3 -> "pacman/open";
+            default -> "pacman/closed"; // Sécurité
+        };    }
+
     public IntegerProperty getPointDeVie(){
         return this.pointDeVie;
     }
 
     public IntegerProperty getScore(){
         return this.score;
+    }
+
+    public IntegerProperty setScore(IntegerProperty score){
+        return score;
     }
 
     // Collision avec une Pac-Gomme
@@ -37,13 +48,10 @@ public class Pacman extends AbstractAnimated{
     }
 
     // Collision avec un Fantôme
-    public void onCollisionWithGhost(IAnimated other) {
-        // On regarde que l'objet est bien un Fantome
-        if(other instanceof Fantomes){
-            this.pointDeVie.set(this.pointDeVie.getValue() - 1);
-            if(this.pointDeVie.getValue() == 0){
-                game.playerIsDead();
-            }
+    public void takeDamage() {
+        this.pointDeVie.set(this.pointDeVie.getValue() - 1);
+        if (this.pointDeVie.get() == 0) {
+            game.playerIsDead();
         }
     }
 }
