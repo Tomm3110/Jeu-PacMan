@@ -54,6 +54,28 @@ public final class PacmanApplication extends Application {
      */
     private static final int NB_GHOSTS = 4;
 
+    /**
+     * unique instance (singleton)
+     */
+    private static PacmanApplication instance;
+
+    /**
+     * constructeur privé (singleton)
+     */
+    private PacmanApplication() {};
+
+    /**
+     * récupérer l'unique instance
+     */
+    public static synchronized PacmanApplication getInstance() {
+        if (instance == null) {
+            synchronized(PacmanApplication.class) {
+                instance = new PacmanApplication();
+            }
+        }
+        return instance;
+    }
+
     /*
      * (non-Javadoc)
      *
