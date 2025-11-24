@@ -68,7 +68,7 @@ public final class PacmanApplication extends Application {
         controller.setStage(stage);
 
         // On crée ensuite le jeu, que l'on lie au contrôleur.
-        PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, new SpriteStore(), NB_GHOSTS);
+        PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance(), NB_GHOSTS);
         controller.setGame(game);
         game.setController(controller);
         GeneratorMapInterface generator = new GeneratorWallMap();
