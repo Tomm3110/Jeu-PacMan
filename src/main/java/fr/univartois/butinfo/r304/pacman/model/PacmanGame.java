@@ -223,9 +223,7 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
-        int cellSize = spriteStore.getSpriteSize();
         Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
-        pacmanSprite.setWidth( (cellSize * 0.6));
 
         IntegerProperty pointDeVie = new SimpleIntegerProperty();
         pointDeVie.set(3);
@@ -488,11 +486,12 @@ public final class PacmanGame {
     /**
      * Indique que le joueur a mangé une pac-gomme.
      *
-     * @param gum La pac-gomme qui a été mangée.
+     * @param bonus La pac-gomme qui a été mangée.
      */
     public void bonusEaten(IAnimated gum) {
         removeAnimated(gum);
     }
+
 
     /**
      * Indique que le joueur a mangé une méga-gomme.

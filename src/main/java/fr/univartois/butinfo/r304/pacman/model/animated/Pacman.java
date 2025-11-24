@@ -74,7 +74,7 @@ public class Pacman extends AbstractAnimated{
 
     // Collision avec le bonus orange
     public void onCollisionWithOrange(IAnimated other){
-        if(other instanceof Orange cerise){
+        if(other instanceof Orange orange){
             game.setMultiplicateur(2.3);
             Timer timer = new Timer();
             // Creer un timer qui remettra la vitesse de base (dans le run) après les 5s
@@ -84,7 +84,7 @@ public class Pacman extends AbstractAnimated{
                 }
             };
             timer.schedule(task1, 5000);
-            game.bonusEaten(cerise);
+            game.bonusEaten(orange);
         }
     }
 }
