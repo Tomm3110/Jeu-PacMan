@@ -23,6 +23,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -262,13 +263,14 @@ public final class PacmanGame {
         //création du sprite pour le pacgum
         Sprite pacgum = spriteStore.getSprite("pacgum");
         Sprite megagum = spriteStore.getSprite("megagum");
-        Sprite bonus = spriteStore.getSprite("bonus/apple");
+        Sprite pomme = spriteStore.getSprite("bonus/apple");
+        Sprite cerises = spriteStore.getSprite("bonus/cherries");
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
         for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
-            int n = RANDOM.nextInt(1,101);
+            int n = RANDOM.nextInt(1,105);
             if(n == 99){
                 IAnimated gum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
 
@@ -279,9 +281,10 @@ public final class PacmanGame {
                 // Ajoute le pacgum dans le jeu
                 addAnimated(gum);
             }
-            // Pour les bonus
+
+            // Pour le bonus pomme:
             if(n == 100){
-                IAnimated bonuss = new Apple(this, (double) cell.getColumn(), (double) cell.getRow(),bonus);
+                IAnimated bonuss = new Apple(this, cell.getColumn(),cell.getRow(),pomme);
 
                 // Positionne le bonus dans la cellule correspondante
                 double c = cell.getColumn() * spriteStore.getSpriteSize();
@@ -291,6 +294,20 @@ public final class PacmanGame {
 
                 // Ajoute le bonus dans le jeu
                 addAnimated(bonuss);
+            }
+
+            // Pour le bonus pomme:
+            if(n == 101){
+                IAnimated cerise = new Cherry(this, cell.getColumn(),cell.getRow(),cerises);
+
+                // Positionne le bonus dans la cellule correspondante
+                double c = cell.getColumn() * spriteStore.getSpriteSize();
+                double r = cell.getRow() * spriteStore.getSpriteSize();
+                cerise.setX(c);
+                cerise.setY(r);
+
+                // Ajoute le bonus dans le jeu
+                addAnimated(cerise);
             }
             else{
                 IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);

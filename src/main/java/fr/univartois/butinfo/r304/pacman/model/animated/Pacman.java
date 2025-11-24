@@ -3,6 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -56,6 +57,14 @@ public class Pacman extends AbstractAnimated{
         if(other instanceof Apple pomme){
             this.score.set(this.score.getValue() + 100);
             game.bonusEaten(pomme);
+        }
+    }
+
+    // Collision avec le bonus cerise
+    public void onCollisionWithCherry(IAnimated other){
+        if(other instanceof Cherry cerise){
+            this.pointDeVie.set(this.pointDeVie.getValue() + 1);
+            game.bonusEaten(cerise);
         }
     }
 }
