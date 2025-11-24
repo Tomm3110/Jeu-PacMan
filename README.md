@@ -370,7 +370,7 @@ PacmanController o-- "1" PacmanGame
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)  |
 | ---------------------------------------------------- | ---------------------- | ---------- | ---------- |
 | Définition d'un seul `SpriteStore`                   |       Singleton        |      X     | Tom BILLET |
-| Définition d'une seule instance quand c'est possible |                        |            |            |
+| Définition d'une seule instance quand c'est possible |       Singleton        |      X     | Tom BILLET |
 | Ajout des bonus (préciser lesquels)                  |                        |            |            |
 | Ajout des bonus multiples                            |                        |            |            |
 | Gestion des différents niveaux                       |                        |            |            |
