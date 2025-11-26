@@ -61,6 +61,11 @@ public final class PacmanGame {
      */
     public static int DEFAULT_SPEED = 150;
 
+    /**
+     * Le score de base pour manger le premier fantôme.
+     */
+    public static final int BASE_GHOST_SCORE = 200;
+
     // le multiplicateur de la vitesse
     public double multiplicateur = 1;
 
@@ -84,6 +89,7 @@ public final class PacmanGame {
      */
     private GameMap gameMap;
 
+
     /*
      * Le générateur de map
      */
@@ -92,8 +98,12 @@ public final class PacmanGame {
     /**
      * Le personnage du joueur.
      */
-    // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
     private Pacman player;
+
+    /**
+     * Compteur des fantômes mangés depuis la dernière Méga-Gomme (utilisé pour le score).
+     */
+    private int ghostMultiplier = 0;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -498,6 +508,7 @@ public final class PacmanGame {
     public void megaGumEaten(IAnimated gum) {
         nbGums--;
         removeAnimated(gum);
+        this.ghostMultiplier = 0;
 
         for (IAnimated animated : animatedObjects) {
             if (animated instanceof Fantomes) {
@@ -527,5 +538,14 @@ public final class PacmanGame {
         controller.gameOver(message);
     }
 
-    
+    /**
+     * Ajoute le score pour un fantôme mangé et incrémente le multiplicateur.
+     */
+    public void ghostEaten() {
+        int scoreToAdd = BASE_GHOST_SCORE * (1 << ghostMultiplier);
+
+        player.getScore().set(player.getScore().get() + scoreToAdd);
+        ghostMultiplier++;
+    }
+
 }

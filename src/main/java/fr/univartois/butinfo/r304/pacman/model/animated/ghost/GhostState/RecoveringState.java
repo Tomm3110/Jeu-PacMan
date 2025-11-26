@@ -23,7 +23,8 @@ public class RecoveringState implements GhostStateInterface {
 
     @Override
     public void collideWithPacman(Fantomes ghost, PacmanGame game, Pacman pacman) {
-        pacman.takeDamage();
+        ghost.setState(new FleeingState());
+        game.ghostEaten();
     }
 
     @Override

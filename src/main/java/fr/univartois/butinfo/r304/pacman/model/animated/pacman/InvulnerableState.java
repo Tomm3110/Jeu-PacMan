@@ -7,11 +7,7 @@ public class InvulnerableState implements PacmanStateInterface {
     private long startTime;
     private static final long ANIMATION_SPEED = 150;
     
-    public InvulnerableState(PacmanDecorator pacman) {
-        this(pacman, 1000);
-        this.startTime = System.currentTimeMillis();
-    }
-    
+
     public InvulnerableState(PacmanDecorator pacman, long durationMs) {
         this.pacman = pacman;
         this.remainingTime = durationMs;
