@@ -20,6 +20,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -36,6 +39,8 @@ import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
+import javafx.scene.image.Image;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -54,7 +59,10 @@ public final class PacmanGame {
     /**
      * La vitesse de déplacement du joueur (en pixels/s).
      */
-    public static final int DEFAULT_SPEED = 150;
+    public static int DEFAULT_SPEED = 150;
+
+    // le multiplicateur de la vitesse
+    public double multiplicateur = 1;
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -260,32 +268,56 @@ public final class PacmanGame {
         //création du sprite pour le pacgum
         Sprite pacgum = spriteStore.getSprite("pacgum");
         Sprite megagum = spriteStore.getSprite("megagum");
-
+        Sprite pomme = spriteStore.getSprite("bonus/apple");
+        Sprite cerises = spriteStore.getSprite("bonus/cherries");
+        Sprite oranges = spriteStore.getSprite("bonus/orange");
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
-        for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
-            int n = RANDOM.nextInt(1,101);
-            if(n >= 99){
-                IAnimated gum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
+        for (Cell cell : emptyCells) { // Crée un item pour chaque cellule vide et le positionne
+            int n = RANDOM.nextInt(1,140);
+            switch(n){
 
-                // Positionne le pacgum dans la cellule correspondante
-                gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                // Pour les MégaGum
+                case 99:
+                    IAnimated megaGum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
+                    megaGum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    megaGum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(megaGum);
+                    break;
 
-                // Ajoute le pacgum dans le jeu
-                addAnimated(gum);
-            }
-            else{
-                IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
+                // Pour le bonus pomme
+                case 100:
+                    IAnimated apple = new Apple(this, cell.getColumn(),cell.getRow(),pomme);
+                    apple.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    apple.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(apple);
+                    break;
 
-                // Positionne le pacgum dans la cellule correspondante
-                gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                // Pour le bonus cerise
+                case 101:
+                    IAnimated cherry = new Cherry(this, cell.getColumn(),cell.getRow(),cerises);
+                    cherry.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    cherry.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(cherry);
+                    break;
 
-                // Ajoute le pacgum dans le jeu
-                addAnimated(gum);
+                // Pour le bonus orange
+                case 102:
+                    IAnimated orange = new Orange(this, cell.getColumn(),cell.getRow(),oranges);
+                    orange.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    orange.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(orange);
+                    break;
+
+                // Pour les PacGum
+                default:
+                    IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
+                    gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                    gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+                    addAnimated(gum);
+                    break;
             }
         }
     }
@@ -314,12 +346,16 @@ public final class PacmanGame {
         }
     }
 
+    public void setMultiplicateur(double multiplicateur){
+        this.multiplicateur = multiplicateur;
+    }
+
     /**
      * Déplace le personnage du joueur vers le haut.
      */
     public void moveUp() {
         stopMoving();
-        player.setVerticalSpeed(-DEFAULT_SPEED);
+        player.setVerticalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(270);
     }
 
@@ -328,7 +364,7 @@ public final class PacmanGame {
      */
     public void moveRight() {
         stopMoving();
-        player.setHorizontalSpeed(DEFAULT_SPEED);
+        player.setHorizontalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(0);
     }
 
@@ -337,7 +373,7 @@ public final class PacmanGame {
      */
     public void moveDown() {
         stopMoving();
-        player.setVerticalSpeed(DEFAULT_SPEED);
+        player.setVerticalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(90);
     }
 
@@ -346,7 +382,7 @@ public final class PacmanGame {
      */
     public void moveLeft() {
         stopMoving();
-        player.setHorizontalSpeed(-DEFAULT_SPEED);
+        player.setHorizontalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(180);
     }
 
@@ -447,6 +483,12 @@ public final class PacmanGame {
     public void pacGumEaten(IAnimated gum) {
         removeAnimated(gum);
     }
+
+
+    public void bonusEaten(IAnimated gum) {
+        removeAnimated(gum);
+    }
+
 
     /**
      * Indique que le joueur a mangé une méga-gomme.

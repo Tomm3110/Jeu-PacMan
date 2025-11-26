@@ -2,10 +2,17 @@ package fr.univartois.butinfo.r304.pacman.model.animated.pacman;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
+import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 import javafx.beans.property.IntegerProperty;
+
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Pacman extends AbstractAnimated {
     protected IntegerProperty pointDeVie;
@@ -33,10 +40,6 @@ public class Pacman extends AbstractAnimated {
         return this.score;
     }
 
-    public IntegerProperty setScore(IntegerProperty score){
-        return score;
-    }
-
     // Collision avec une Pac-Gomme
     public void onCollisionWithPacGum(IAnimated other){
         // On regarde que l'objet est bien une Pac-Gomme & qu'il n'a pas déjà été consommé
@@ -52,6 +55,37 @@ public class Pacman extends AbstractAnimated {
         this.pointDeVie.set(this.pointDeVie.getValue() - 1);
         if (this.pointDeVie.get() == 0) {
             game.playerIsDead();
+        }
+    }
+    // Collision avec le bonus pomme
+    public void onCollisionWithApple(IAnimated other){
+        if(other instanceof Apple pomme){
+            this.score.set(this.score.getValue() + 100);
+            game.bonusEaten(pomme);
+        }
+    }
+
+    // Collision avec le bonus cerise
+    public void onCollisionWithCherry(IAnimated other){
+        if(other instanceof Cherry cerise){
+            this.pointDeVie.set(this.pointDeVie.getValue() + 1);
+            game.bonusEaten(cerise);
+        }
+    }
+
+    // Collision avec le bonus orange
+    public void onCollisionWithOrange(IAnimated other){
+        if(other instanceof Orange orange){
+            game.setMultiplicateur(2.3);
+            Timer timer = new Timer();
+            // Creer un timer qui remettra la vitesse de base (dans le run) après les 5s
+            TimerTask task1 = new TimerTask() {
+                public void run() {
+                    game.setMultiplicateur(1);
+                }
+            };
+            timer.schedule(task1, 5000);
+            game.bonusEaten(orange);
         }
     }
 }

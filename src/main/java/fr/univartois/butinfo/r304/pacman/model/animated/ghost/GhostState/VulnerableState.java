@@ -12,6 +12,8 @@ public class VulnerableState implements GhostStateInterface{
     private static final long BLINK_INTERVAL = 200; // Clignote toutes les 200ms
     private static final long DURATION = 5000;
 
+    private static final double SLOW_SPEED_FACTOR = 0.5;
+
     public VulnerableState() {
         this.startTime = System.currentTimeMillis();
     }
@@ -22,8 +24,10 @@ public class VulnerableState implements GhostStateInterface{
             ghost.setState(new RecoveringState());
             return;
         }
-        ghost.getStrategy().move(ghost, delta);
+
+        ghost.getStrategy().move(ghost, (long) (delta * SLOW_SPEED_FACTOR));
     }
+
 
     @Override
     public void collideWithPacman(Fantomes ghost, PacmanGame game, Pacman pacman) {
@@ -34,10 +38,14 @@ public class VulnerableState implements GhostStateInterface{
     public String getSpriteIdentifier(Fantomes ghost) {
         long elapsedTime = System.currentTimeMillis() - startTime;
 
-        if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
-            return "ghosts/hurt/1";
-        } else {
-            return "ghosts/hurt/2";
+        if (elapsedTime > DURATION - 2000) {
+            if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
+                return "ghosts/hurt/1";
+            } else {
+                return "ghosts/hurt/2";
+            }
         }
+
+        return "ghosts/hurt/1";
     }
 }

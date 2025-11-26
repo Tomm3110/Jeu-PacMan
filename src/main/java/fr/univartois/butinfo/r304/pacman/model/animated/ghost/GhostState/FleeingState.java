@@ -24,17 +24,40 @@ public class FleeingState implements GhostStateInterface{
             return;
         }
 
-        ghost.getStrategy().move(ghost, delta * SPEED_MULTIPLIER);
 
-        double distance = Math.sqrt(Math.pow(ghost.getX() - ghost.getOriginalX(), 2)
-                + Math.pow(ghost.getY() - ghost.getOriginalY(), 2));
+        int originalX = ghost.getOriginalX();
+        int originalY = ghost.getOriginalY();
+        int ghostX = ghost.getX();
+        int ghostY = ghost.getY();
+
+
+        int dx = originalX - ghostX;
+        int dy = originalY - ghostY;
+
+
+        double SPEED = PacmanGame.DEFAULT_SPEED * 0.7 * SPEED_MULTIPLIER;
+
+
+        if (Math.abs(dx) > Math.abs(dy)) {
+            ghost.setHorizontalSpeed(dx > 0 ? SPEED : -SPEED);
+            ghost.setVerticalSpeed(0);
+        } else {
+            ghost.setVerticalSpeed(dy > 0 ? SPEED : -SPEED);
+            ghost.setHorizontalSpeed(0);
+        }
+
+
+        double distance = Math.sqrt(Math.pow(ghostX - originalX, 2)
+                + Math.pow(ghostY - originalY, 2));
+
 
         if (distance < 10) {
-            ghost.setX(ghost.getOriginalX());
-            ghost.setY(ghost.getOriginalY());
+            ghost.setX(originalX);
+            ghost.setY(originalY);
             ghost.setState(new InvulnerableState());
         }
     }
+
 
     @Override
     public void collideWithPacman(Fantomes ghost, PacmanGame game, Pacman pacman) {
