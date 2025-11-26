@@ -38,8 +38,7 @@ public class VulnerableState implements GhostStateInterface{
     public String getSpriteIdentifier(Fantomes ghost) {
         long elapsedTime = System.currentTimeMillis() - startTime;
 
-        // Le fantôme clignote (change de sprite) avant la fin de l'état
-        if (elapsedTime > DURATION - 2000) { // Par exemple, clignote dans les 2 dernières secondes
+        if (elapsedTime > DURATION - 2000) {
             if ((elapsedTime / BLINK_INTERVAL) % 2 == 0) {
                 return "ghosts/hurt/1";
             } else {
