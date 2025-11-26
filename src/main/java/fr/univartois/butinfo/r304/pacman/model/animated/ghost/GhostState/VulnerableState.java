@@ -32,6 +32,7 @@ public class VulnerableState implements GhostStateInterface{
     @Override
     public void collideWithPacman(Fantomes ghost, PacmanGame game, Pacman pacman) {
         ghost.setState(new FleeingState());
+        game.ghostEaten();
     }
 
     @Override
