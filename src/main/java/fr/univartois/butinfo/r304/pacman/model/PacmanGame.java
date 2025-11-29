@@ -21,6 +21,7 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.BonusGeneratorInterface;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
@@ -30,7 +31,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.gums.MegaGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.pacman.PacmanDecorator;
-import fr.univartois.butinfo.r304.pacman.model.animated.pacman.SuperState;
+import fr.univartois.butinfo.r304.pacman.model.levels.LevelFactoryGenerator;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -39,8 +40,6 @@ import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
-import javafx.beans.binding.Bindings;
-import javafx.scene.image.Image;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -96,9 +95,25 @@ public final class PacmanGame {
     private GeneratorMapInterface generatorMap;
 
     /**
+     * La Fabrique Abstraite utilisée pour créer les éléments du niveau.
+     */
+    private LevelFactoryGenerator levelFactory;
+
+    /**
      * Le personnage du joueur.
      */
     private Pacman player;
+
+    /**
+     * La position en x du spawn initial du joueur.
+     */
+    private int spawnX;
+
+    /**
+     * La position en y du spawn initial du joueur.
+     */
+    private int spawnY;
+
 
     /**
      * Compteur des fantômes mangés depuis la dernière Méga-Gomme (utilisé pour le score).
@@ -189,11 +204,20 @@ public final class PacmanGame {
         return height;
     }
 
-    /*
-     * permet de définir le génrateur de map 
+    /**
+     * permet de définir le génrateur de map
      */
     public void setGeneratorMap(GeneratorMapInterface generatorMap) {
         this.generatorMap = generatorMap;
+    }
+
+    /**
+     * permet de définir la fabrique de niveau (Abstract Factory).
+     * @param factory La fabrique de niveau à utiliser.
+     */
+    public void setLevelFactory(LevelFactoryGenerator factory) {
+        this.levelFactory = factory;
+        this.generatorMap = factory.createMapGenerator();
     }
 
 
@@ -252,82 +276,39 @@ public final class PacmanGame {
             Fantomes.Couleur.ORANGE
         };
 
-        FantomeStrategy[] strategies = {
-            new BlinkyStrategy(),
-            new ClydeStrategy(), 
-            new PinkyInkyStrategy(),
-            new BlinkyStrategy()
-        };
-
         for (int i = 0; i < nbGhosts; i++) {
             int colorIndex = i % ghostColor.length;
             Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostColor[colorIndex] + "/1");
+            FantomeStrategy strategy = levelFactory.createGhostStrategy(i);
             Fantomes ghost = new Fantomes(
                     this,
                     0,
                     0,
                     ghostSprite,
                     couleurs[colorIndex],
-                    strategies[colorIndex]  // <-- AJOUT du paramètre strategy
+                    strategy
             );
-            
+
         spawnAnimated(ghost);
     }
 
 
-        //création du sprite pour le pacgum
-        Sprite pacgum = spriteStore.getSprite("pacgum");
-        Sprite megagum = spriteStore.getSprite("megagum");
-        Sprite pomme = spriteStore.getSprite("bonus/apple");
-        Sprite cerises = spriteStore.getSprite("bonus/cherries");
-        Sprite oranges = spriteStore.getSprite("bonus/orange");
+        BonusGeneratorInterface bonusGenerator = levelFactory.createBonusGenerator();
         // ajout des PACGUM
         List<Cell> emptyCells = gameMap.getEmptyCells();
-        nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
+        nbGums = 0;  // mise à jour du compteur de pacgum
 
         for (Cell cell : emptyCells) { // Crée un item pour chaque cellule vide et le positionne
-            int n = RANDOM.nextInt(1,140);
-            switch(n){
+            IAnimated item = bonusGenerator.generateItem(this, cell, spriteStore);
+            if (item != null) {
+                item.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                item.setY(cell.getRow() * spriteStore.getSpriteSize());
+                addAnimated(item);
 
-                // Pour les MégaGum
-                case 99:
-                    IAnimated megaGum = new MegaGum(this, cell.getColumn(),cell.getRow(),megagum);
-                    megaGum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                    megaGum.setY(cell.getRow() * spriteStore.getSpriteSize());
-                    addAnimated(megaGum);
-                    break;
-
-                // Pour le bonus pomme
-                case 100:
-                    IAnimated apple = new Apple(this, cell.getColumn(),cell.getRow(),pomme);
-                    apple.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                    apple.setY(cell.getRow() * spriteStore.getSpriteSize());
-                    addAnimated(apple);
-                    break;
-
-                // Pour le bonus cerise
-                case 101:
-                    IAnimated cherry = new Cherry(this, cell.getColumn(),cell.getRow(),cerises);
-                    cherry.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                    cherry.setY(cell.getRow() * spriteStore.getSpriteSize());
-                    addAnimated(cherry);
-                    break;
-
-                // Pour le bonus orange
-                case 102:
-                    IAnimated orange = new Orange(this, cell.getColumn(),cell.getRow(),oranges);
-                    orange.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                    orange.setY(cell.getRow() * spriteStore.getSpriteSize());
-                    addAnimated(orange);
-                    break;
-
-                // Pour les PacGum
-                default:
-                    IAnimated gum = new PacGum(this, cell.getColumn(),cell.getRow(),pacgum);
-                    gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
-                    gum.setY(cell.getRow() * spriteStore.getSpriteSize());
-                    addAnimated(gum);
-                    break;
+                // Mettre à jour nbGums pour les conditions de victoire
+                if (item instanceof PacGum || item instanceof MegaGum) {
+                    nbGums++;
+                }
             }
         }
     }
@@ -350,9 +331,15 @@ public final class PacmanGame {
         List<Cell> spawnableCells = gameMap.getEmptyCells();
         if (!spawnableCells.isEmpty()) {
             Cell cell = spawnableCells.get(RANDOM.nextInt(spawnableCells.size()));
-            animated.setX(cell.getColumn() * spriteStore.getSpriteSize());
-            animated.setY(cell.getRow() * spriteStore.getSpriteSize());
+            int x = cell.getColumn() * spriteStore.getSpriteSize();
+            int y = cell.getRow() * spriteStore.getSpriteSize();
+            animated.setX(x);
+            animated.setY(y);
             addMoving(animated);
+            if (animated.self() == player.self()) {
+                this.spawnX = x;
+                this.spawnY = y;
+            }
         }
     }
 

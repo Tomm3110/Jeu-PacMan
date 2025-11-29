@@ -355,7 +355,7 @@ PacmanController o-- "1" PacmanGame
 ### Jalon n°3 - TP n°5
 
 | Fonctionnalité                       | Patron de Conception ? | Terminée ? | Auteur(s)                    |
-| ------------------------------------ |------------------------|------------|------------------------------|
+| ------------------------------------ | ---------------------- | ---------- | ---------------------------- |
 | Pac-Man vulnérable                   | Decorator/State        | X          | Wissem NACER / Enzo FANTASIA |
 | Pac-Man invulnérable                 | Decorator/State        | X          | Wissem NACER / Enzo FANTASIA |
 | Fantômes vulnérables                 | State                  | X          | Tom FIRMIN & Tom BILLET      |
@@ -367,13 +367,13 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
-| ---------------------------------------------------- | ---------------------- | ---------- | --------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |           |
-| Définition d'une seule instance quand c'est possible |                        |            |           |
-| Ajout des bonus (préciser lesquels)                  |                        |            |           |
-| Ajout des bonus multiples                            |                        |            |           |
-| Gestion des différents niveaux                       |                        |            |           |
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)    |
+| ---------------------------------------------------- | ---------------------- | ---------- | ------------ |
+| Définition d'un seul `SpriteStore`                   |                        |            |              |
+| Définition d'une seule instance quand c'est possible |                        |            |              |
+| Ajout des bonus (préciser lesquels)                  |                        |            |              |
+| Ajout des bonus multiples                            |                        |            |              |
+| Gestion des différents niveaux                       | AbstactFactory         |            | Wissem NACER |
 
 ### Jalon n°5 - TP n°7
 
