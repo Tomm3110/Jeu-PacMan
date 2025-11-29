@@ -6,8 +6,8 @@ import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.BlinkyS
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.ClydeStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.FantomeStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.PinkyInkyStrategy;
+import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
-import fr.univartois.butinfo.r304.pacman.model.map.GeneratorWallMap;
 
 public class MediumLevelFactory implements LevelFactoryGenerator {
 
@@ -20,7 +20,7 @@ public class MediumLevelFactory implements LevelFactoryGenerator {
 
     @Override
     public GeneratorMapInterface createMapGenerator() {
-        return new GeneratorWallMap();
+        return new GeneratorMap();
     }
 
     @Override
