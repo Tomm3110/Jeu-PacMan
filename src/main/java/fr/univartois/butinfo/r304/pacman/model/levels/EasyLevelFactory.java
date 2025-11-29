@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.levels;
+package fr.univartois.butinfo.r304.pacman.model.levels;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.BonusGeneratorInterface;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.EasyBonusGenerator;
@@ -10,7 +10,7 @@ import fr.univartois.butinfo.r304.pacman.model.map.GeneratorWallMap;
 public class EasyLevelFactory implements LevelFactoryGenerator {
     @Override
     public GeneratorMapInterface createMapGenerator() {
-        return new GeneratorWallMap(); //
+        return new GeneratorWallMap();
     }
 
     @Override

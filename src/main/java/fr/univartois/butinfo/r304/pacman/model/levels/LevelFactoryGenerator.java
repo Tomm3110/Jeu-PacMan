@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.levels;
+package fr.univartois.butinfo.r304.pacman.model.levels;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.BonusGeneratorInterface;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.FantomeStrategy;

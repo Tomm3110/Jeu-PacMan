@@ -1,18 +1,17 @@
-package fr.univartois.butinfo.r304.pacman.model.animated.levels;
+package fr.univartois.butinfo.r304.pacman.model.levels;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.BonusGeneratorInterface;
-import fr.univartois.butinfo.r304.pacman.model.animated.bonus.HardBonusGenerator;
+import fr.univartois.butinfo.r304.pacman.model.animated.bonus.MediumBonusGenerator;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.BlinkyStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.ClydeStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.FantomeStrategy;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.PinkyInkyStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorMapInterface;
 import fr.univartois.butinfo.r304.pacman.model.map.GeneratorWallMap;
-import fr.univartois.butinfo.r304.pacman.model.map.GeneratorWallMapDecorator;
 
-public class HardLevelFactory implements LevelFactoryGenerator {
+public class MediumLevelFactory implements LevelFactoryGenerator {
 
-    private final FantomeStrategy[] hardStrategies = {
+    private final FantomeStrategy[] mediumStrategies = {
             new BlinkyStrategy(),
             new PinkyInkyStrategy(),
             new ClydeStrategy(),
@@ -26,11 +25,11 @@ public class HardLevelFactory implements LevelFactoryGenerator {
 
     @Override
     public FantomeStrategy createGhostStrategy(int ghostIndex) {
-        return hardStrategies[ghostIndex % hardStrategies.length];
+        return mediumStrategies[ghostIndex % mediumStrategies.length];
     }
 
     @Override
     public BonusGeneratorInterface createBonusGenerator() {
-        return new HardBonusGenerator();
+        return new MediumBonusGenerator();
     }
 }
