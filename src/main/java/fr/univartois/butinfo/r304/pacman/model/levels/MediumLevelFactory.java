@@ -20,7 +20,7 @@ public class MediumLevelFactory implements LevelFactoryGenerator {
 
     @Override
     public GeneratorMapInterface createMapGenerator() {
-        return new GeneratorMap();
+        return GeneratorMap.getInstance();
     }
 
     @Override
