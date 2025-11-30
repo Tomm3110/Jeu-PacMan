@@ -51,6 +51,11 @@ import javafx.animation.AnimationTimer;
 public final class PacmanGame {
 
     /**
+     * L'unique instance de pacmangame
+     */
+    private static PacmanGame instance;
+
+    /**
      * Le génarateur de nombres aléatoires utilisé dans le jeu.
      */
     public static final Random RANDOM = new Random();
@@ -159,11 +164,42 @@ public final class PacmanGame {
      *        {@link Sprite} du jeu.
      * @param nbGhosts Le nombre de fantômes dans le jeu.
      */
-    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
+    private PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
         this.nbGhosts = nbGhosts;
+    }
+
+    /**
+     * Initialise l'instance unique du jeu. 
+     * Cette méthode doit être appelée une seule fois au début de l'application.
+     *
+     * @param gameWidth La largeur de la carte du jeu.
+     * @param gameHeight La hauteur de la carte du jeu.
+     * @param spriteStore L'instance de {@link ISpriteStore}.
+     * @param nbGhosts Le nombre de fantômes.
+     * @return L'instance créée.
+     */
+    public static synchronized PacmanGame initialize(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
+        if (instance == null) {
+            instance = new PacmanGame(gameWidth, gameHeight, spriteStore, nbGhosts);
+        }
+        return instance;
+    }
+
+    /**
+     * Récupère l'instance unique du jeu.
+     * Lève une exception si le jeu n'a pas été initialisé via initialize().
+     *
+     * @return L'instance unique de PacmanGame.
+     * @throws IllegalStateException Si le jeu n'est pas initialisé.
+     */
+    public static PacmanGame getInstance() {
+        if (instance == null) {
+            throw new IllegalStateException("PacmanGame n'a pas été initialisé ! Appelez initialize() d'abord.");
+        }
+        return instance;
     }
 
     /**
