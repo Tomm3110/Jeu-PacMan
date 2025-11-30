@@ -371,8 +371,8 @@ PacmanController o-- "1" PacmanGame
 | ---------------------------------------------------- | ---------------------- | ---------- | ------------ |
 | Définition d'un seul `SpriteStore`                   |                        |            |              |
 | Définition d'une seule instance quand c'est possible |                        |            |              |
-| Ajout des bonus (préciser lesquels)                  |                        |            |              |
-| Ajout des bonus multiples                            |                        |            |              |
+| Ajout des bonus (préciser lesquels)                  |                        | X          | FANTASIA Enzo|
+| Ajout des bonus multiples                            |                        | X          | FANTASIA Enzo|
 | Gestion des différents niveaux                       | AbstactFactory         |            | Wissem NACER |
 
 ### Jalon n°5 - TP n°7

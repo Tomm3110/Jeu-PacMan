@@ -27,6 +27,8 @@ public class EasyBonusGenerator implements BonusGeneratorInterface {
                 return new MegaGum(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("megagum"));
             case 101, 102: // Taux doublé pour les Cerises (vies)
                 return new Cherry(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("bonus/cherries"));
+            case 104:
+                return new Bell(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("bonus/bell"));
             default:
                 // La grande majorité sont des PacGum
                 return new PacGum(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("pacgum"));
