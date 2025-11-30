@@ -26,6 +26,10 @@ public class MediumBonusGenerator implements BonusGeneratorInterface {
                 return new Cherry(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("bonus/cherries"));
             case 103: // Taux normal pour les oranges
                 return new Orange(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("bonus/orange"));
+
+            case 104:
+                return new Bell(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("bonus/bell"));
+
             default:
                 // La grande majorité sont des PacGums
                 return new PacGum(game, cell.getColumn(), cell.getRow(), spriteStore.getSprite("pacgum"));
