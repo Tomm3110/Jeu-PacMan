@@ -20,8 +20,7 @@ public class Fantomes extends AbstractAnimated {
         ROUGE, BLEU, ORANGE, ROSE
     }
 
-    public Fantomes(PacmanGame game, double xPosition, double yPosition, 
-                    Sprite sprite, Couleur couleur, FantomeStrategy strategy) {
+    public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleur couleur, FantomeStrategy strategy) {
         super(game, xPosition, yPosition, sprite);
         this.couleur = couleur;
         this.strategy = strategy;
@@ -60,8 +59,8 @@ public class Fantomes extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
-        if (other instanceof Pacman) {
-            this.collideWithPacman((Pacman) other);
+        if (other instanceof Pacman pacman) {
+            this.collideWithPacman(pacman);
         }
     }
 
@@ -74,6 +73,8 @@ public class Fantomes extends AbstractAnimated {
     }
 
     public Couleur getCouleurOriginale() { return couleurOriginale; }
+
+    public Couleur getCurrentCOuleur() { return this.couleur;}
 
     public FantomeStrategy getStrategy() { return strategy; }
 
