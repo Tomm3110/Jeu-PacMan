@@ -20,10 +20,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.BonusGeneratorInterface;
-import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
-import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.GhostState.VulnerableState;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.strategies.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
@@ -63,7 +60,7 @@ public final class PacmanGame {
     /**
      * La vitesse de déplacement du joueur (en pixels/s).
      */
-    public static int DEFAULT_SPEED = 150;
+    public static final int DEFAULT_SPEED = 150;
 
     /**
      * Le score de base pour manger le premier fantôme.
@@ -71,7 +68,7 @@ public final class PacmanGame {
     public static final int BASE_GHOST_SCORE = 200;
 
     // le multiplicateur de la vitesse
-    public double multiplicateur = 1;
+    private double multiplicateur = 1;
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -353,7 +350,6 @@ public final class PacmanGame {
      * Initialise les statistiques de cette partie.
      */
     private void initStatistics() {
-        // TODO Lier les propriétés du joueur avec celles du contrôleur.
         controller.bindLife(player.getPointDeVie());
         controller.bindScore(player.getScore());
     }
@@ -534,8 +530,8 @@ public final class PacmanGame {
         this.ghostMultiplier = 0;
 
         for (IAnimated animated : animatedObjects) {
-            if (animated instanceof Fantomes) {
-                ((Fantomes) animated).setState(new VulnerableState());
+            if (animated instanceof Fantomes fantome) {
+                fantome.setState(new VulnerableState());
             }
         }
 
