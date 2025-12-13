@@ -572,7 +572,6 @@ public final class PacmanGame {
      * @param gum La méga-gomme qui a été mangée.
      */
     public void megaGumEaten(IAnimated gum) {
-        nbGums--;
         removeAnimated(gum);
         this.ghostMultiplier = 0;
 
