@@ -544,8 +544,6 @@ public final class PacmanGame {
         }
 
         nbGums--;
-
-        System.out.println("Miam ! Il reste " + nbGums + " gommes.");
         removeAnimated(gum);
 
         if(nbGums <= 0) gameOver("YOU WIN!");
