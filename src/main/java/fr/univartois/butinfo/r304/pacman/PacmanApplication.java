@@ -71,7 +71,7 @@ public final class PacmanApplication extends Application {
         controller.setGame(game);
         game.setController(controller);
 
-        LevelFactoryGenerator levelFactory = new MediumLevelFactory();
+        LevelFactoryGenerator levelFactory = new EasyLevelFactory();
         game.setLevelFactory(levelFactory);
 
         game.prepare();

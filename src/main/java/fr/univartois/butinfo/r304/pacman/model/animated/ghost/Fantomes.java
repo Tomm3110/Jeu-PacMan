@@ -85,4 +85,9 @@ public class Fantomes extends AbstractAnimated {
     public int getOriginalY() {
         return originalY;
     }
+
+    @Override
+    public void becomeVulnerable() {
+        this.setState(new VulnerableState());
+    }
 }
