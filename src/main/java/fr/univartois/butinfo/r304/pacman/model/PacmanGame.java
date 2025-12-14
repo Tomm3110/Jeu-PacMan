@@ -539,7 +539,13 @@ public final class PacmanGame {
      * @param gum La pac-gomme qui a été mangée.
      */
     public void pacGumEaten(IAnimated gum) {
+        if (gum.isDestroyed()) {
+            return;
+        }
+
         nbGums--;
+
+        System.out.println("Miam ! Il reste " + nbGums + " gommes.");
         removeAnimated(gum);
 
         if(nbGums <= 0) gameOver("YOU WIN!");
@@ -557,6 +563,10 @@ public final class PacmanGame {
      * @param gum La méga-gomme qui a été mangée.
      */
     public void megaGumEaten(IAnimated gum) {
+        if (gum.isDestroyed()) {
+            return;
+        }
+
         nbGums--;
         removeAnimated(gum);
         this.ghostMultiplier = 0;
