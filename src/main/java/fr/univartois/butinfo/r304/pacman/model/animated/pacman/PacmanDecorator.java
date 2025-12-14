@@ -57,11 +57,14 @@ public class PacmanDecorator extends Pacman {
 
     @Override
     public void onCollisionWithPacGum(IAnimated other) {
-        super.onCollisionWithPacGum(other);
-
-        if (other instanceof MegaGum) {
+        if (other instanceof MegaGum && !other.isDestroyed()) {
+            other.setDestroyed(true);
             this.setState(new SuperState(this));
-            game.megaGumEaten((MegaGum) other);
+            game.megaGumEaten(other);
+        }
+        else {
+            super.onCollisionWithPacGum(other);
+
         }
     }
     

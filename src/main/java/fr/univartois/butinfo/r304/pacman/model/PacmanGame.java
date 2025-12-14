@@ -31,7 +31,9 @@ import fr.univartois.butinfo.r304.pacman.model.animated.gums.MegaGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.model.animated.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.pacman.PacmanDecorator;
+import fr.univartois.butinfo.r304.pacman.model.levels.HardLevelFactory;
 import fr.univartois.butinfo.r304.pacman.model.levels.LevelFactoryGenerator;
+import fr.univartois.butinfo.r304.pacman.model.levels.MediumLevelFactory;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -134,6 +136,11 @@ public final class PacmanGame {
      * Le nombre de pac-gommes initialement dans le jeu.
      */
     private int nbGums;
+
+    /**
+     * Le niveau actuel du jeu (1 = Facile, 2 = Moyen, 3 = Difficile).
+     */
+    private int currentLevel = 1;
 
     /**
      * La liste des objets mobiles du jeu.
@@ -294,13 +301,19 @@ public final class PacmanGame {
     private void createAnimated() {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
-        Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
+        if (player == null) {
+            Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open" );
 
-        IntegerProperty pointDeVie = new SimpleIntegerProperty();
-        pointDeVie.set(3);
-        IntegerProperty score = new SimpleIntegerProperty();
-        score.set(0);
-        player = new PacmanDecorator(new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score));
+            IntegerProperty pointDeVie = new SimpleIntegerProperty(3);
+            pointDeVie.set(3);
+            IntegerProperty score = new SimpleIntegerProperty(0);
+            score.set(0);
+            player = new PacmanDecorator(new Pacman(this, 0, 0, pacmanSprite, pointDeVie, score));
+        }
+        else {
+            player.setDestroyed(false);
+        }
+
         animatedObjects.add(player);
         spawnAnimated(player);
 
@@ -533,6 +546,32 @@ public final class PacmanGame {
         movingObjects.clear();
     }
 
+    private void nextLevel() {
+        animation.stop();
+        currentLevel++;
+
+        if (currentLevel == 2) {
+            setLevelFactory(new MediumLevelFactory()); //
+            startNextLevel();
+
+        } else if (currentLevel == 3) {
+            setLevelFactory(new HardLevelFactory()); //
+            startNextLevel();
+
+        } else {
+            gameOver("YOU WIN!");
+        }
+    }
+
+    /**
+     * Relance le jeu pour le nouveau niveau en conservant le score du joueur.
+     */
+    private void startNextLevel() {
+        prepare();
+        createAnimated();
+        animation.start();
+    }
+
     /**
      * Indique que le joueur a mangé une pac-gomme.
      *
@@ -546,7 +585,10 @@ public final class PacmanGame {
         nbGums--;
         removeAnimated(gum);
 
-        if(nbGums <= 0) gameOver("YOU WIN!");
+        if(nbGums <= 0) {
+            gameOver("YOU WIN!");
+            nextLevel();
+        }
     }
 
 
@@ -575,6 +617,7 @@ public final class PacmanGame {
 
         if (nbGums <= 0) {
             gameOver("YOU WIN!");
+            nextLevel();
         }
     }
 
