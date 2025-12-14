@@ -350,6 +350,27 @@ public final class PacmanGame {
     }
 
     /**
+     * Recentre le joueur sur la grille pour faciliter les virages.
+     * @param axis "x" pour aligner horizontalement (avant un mouvement vertical),
+     * "y" pour aligner verticalement (avant un mouvement horizontal).
+     */
+    private void realignPlayer(String axis) {
+        int cellSize = spriteStore.getSpriteSize();
+
+        if (axis.equals("x")) {
+            // On veut aller Haut/Bas, donc on aligne l'axe X
+            // On trouve la colonne la plus proche
+            int alignedX = (int) Math.round((double) player.getX() / cellSize) * cellSize;
+            player.setX(alignedX);
+        } else {
+            // On veut aller Gauche/Droite, donc on aligne l'axe Y
+            // On trouve la ligne la plus proche
+            int alignedY = (int) Math.round((double) player.getY() / cellSize) * cellSize;
+            player.setY(alignedY);
+        }
+    }
+
+    /**
      * Initialise les statistiques de cette partie.
      */
     private void initStatistics() {
@@ -388,6 +409,7 @@ public final class PacmanGame {
      */
     public void moveUp() {
         stopMoving();
+        realignPlayer("X");
         player.setVerticalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(270);
     }
@@ -397,6 +419,7 @@ public final class PacmanGame {
      */
     public void moveRight() {
         stopMoving();
+        realignPlayer("Y");
         player.setHorizontalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(0);
     }
@@ -406,6 +429,7 @@ public final class PacmanGame {
      */
     public void moveDown() {
         stopMoving();
+        realignPlayer("X");
         player.setVerticalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(90);
     }
@@ -415,6 +439,7 @@ public final class PacmanGame {
      */
     public void moveLeft() {
         stopMoving();
+        realignPlayer("Y");
         player.setHorizontalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(180);
     }
