@@ -353,12 +353,32 @@ public final class PacmanGame {
                 item.setX(cell.getColumn() * spriteStore.getSpriteSize());
                 item.setY(cell.getRow() * spriteStore.getSpriteSize());
                 addAnimated(item);
-
-                // Mettre à jour nbGums pour les conditions de victoire
-                if (item instanceof PacGum || item instanceof MegaGum) {
-                    nbGums++;
-                }
             }
+        }
+    }
+
+    /**
+     * Incrémente le nombre de gommes à manger pour gagner.
+     * Appelée automatiquement par les constructeurs de PacGum et MegaGum.
+     */
+    public void incrementGumCount() {
+        this.nbGums++;
+    }
+
+    /**
+     * Recentre le joueur sur la grille pour faciliter les virages.
+     * @param axe "x" pour aligner horizontalement (avant un mouvement vertical),
+     * "y" pour aligner verticalement (avant un mouvement horizontal).
+     */
+    private void realignPlayer(String axe) {
+        int cellSize = spriteStore.getSpriteSize();
+
+        if (axe.equals("x")) {
+            int alignedX = (int) Math.round((double) player.getX() / cellSize) * cellSize;
+            player.setX(alignedX);
+        } else {
+            int alignedY = (int) Math.round((double) player.getY() / cellSize) * cellSize;
+            player.setY(alignedY);
         }
     }
 
@@ -401,6 +421,7 @@ public final class PacmanGame {
      */
     public void moveUp() {
         stopMoving();
+        realignPlayer("x");
         player.setVerticalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(270);
     }
@@ -410,6 +431,7 @@ public final class PacmanGame {
      */
     public void moveRight() {
         stopMoving();
+        realignPlayer("y");
         player.setHorizontalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(0);
     }
@@ -419,6 +441,7 @@ public final class PacmanGame {
      */
     public void moveDown() {
         stopMoving();
+        realignPlayer("x");
         player.setVerticalSpeed(DEFAULT_SPEED * multiplicateur);
         player.setRotate(90);
     }
@@ -428,6 +451,7 @@ public final class PacmanGame {
      */
     public void moveLeft() {
         stopMoving();
+        realignPlayer("y");
         player.setHorizontalSpeed(-DEFAULT_SPEED * multiplicateur);
         player.setRotate(180);
     }
@@ -505,6 +529,7 @@ public final class PacmanGame {
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
         movingObjects.remove(object);
+        object.setDestroyed(true);
         object.onDespawn();
         object.onDestruction();
     }
@@ -553,9 +578,15 @@ public final class PacmanGame {
      * @param gum La pac-gomme qui a été mangée.
      */
     public void pacGumEaten(IAnimated gum) {
+        if (gum.isDestroyed()) {
+            return;
+        }
+
         nbGums--;
         removeAnimated(gum);
-        if (nbGums <= 0) {
+
+        if(nbGums <= 0) {
+            gameOver("YOU WIN!");
             nextLevel();
         }
     }
@@ -572,16 +603,20 @@ public final class PacmanGame {
      * @param gum La méga-gomme qui a été mangée.
      */
     public void megaGumEaten(IAnimated gum) {
+        if (gum.isDestroyed()) {
+            return;
+        }
+
+        nbGums--;
         removeAnimated(gum);
         this.ghostMultiplier = 0;
 
         for (IAnimated animated : animatedObjects) {
-            if (animated instanceof Fantomes) {
-                ((Fantomes) animated).setState(new VulnerableState());
-            }
+            animated.becomeVulnerable();
         }
 
         if (nbGums <= 0) {
+            gameOver("YOU WIN!");
             nextLevel();
         }
     }
