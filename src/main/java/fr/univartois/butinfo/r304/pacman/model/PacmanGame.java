@@ -562,9 +562,7 @@ public final class PacmanGame {
         this.ghostMultiplier = 0;
 
         for (IAnimated animated : animatedObjects) {
-            if (animated instanceof Fantomes) {
-                ((Fantomes) animated).setState(new VulnerableState());
-            }
+            animated.becomeVulnerable();
         }
 
         if (nbGums <= 0) {
