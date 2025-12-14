@@ -6,7 +6,6 @@ import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Apple;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Bell;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Cherry;
 import fr.univartois.butinfo.r304.pacman.model.animated.bonus.Orange;
-import fr.univartois.butinfo.r304.pacman.model.animated.ghost.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.gums.PacGum;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
@@ -42,6 +41,7 @@ public class Pacman extends AbstractAnimated {
     }
 
     // Collision avec une Pac-Gomme
+    @Override
     public void onCollisionWithPacGum(IAnimated other){
         // On regarde que l'objet est bien une Pac-Gomme & qu'il n'a pas déjà été consommé
         if(other instanceof PacGum pacGum && !pacGum.isDestroyed()){
@@ -63,7 +63,7 @@ public class Pacman extends AbstractAnimated {
             this.score.set(this.score.getValue() + 100);
             game.bonusEaten(pomme);
         }
-        if(other instanceof Bell bell){
+        if(other instanceof Bell){
             this.score.set(this.score.getValue() + 100);
         }
     }
@@ -74,7 +74,7 @@ public class Pacman extends AbstractAnimated {
             this.pointDeVie.set(this.pointDeVie.getValue() + 1);
             game.bonusEaten(cerise);
         }
-        if(other instanceof Bell bell){
+        if(other instanceof Bell){
             this.pointDeVie.set(this.pointDeVie.getValue() + 1);
         }
     }

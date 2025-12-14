@@ -377,9 +377,9 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°5 - TP n°7
 
-| Fonctionnalité                         | Patron de Conception ? | Terminée ? | Auteur(s)  |
-| -------------------------------------- | ---------------------- | ---------- | ---------- |
-| Correction des avertissements          |                        |            |            |
-| Correction des défauts sur _SonarQube_ |                        | X          | Tom BILLET |
-| Rangement des classes en paquetages    |                        | X          |            |
-| Modularisation du projet               |                        |            |            |
+| Fonctionnalité                         | Patron de Conception ? | Terminée ? | Auteur(s)                |
+| -------------------------------------- | ---------------------- | ---------- | ------------------------ |
+| Correction des avertissements          |                        | X          | Tom BILLET               |
+| Correction des défauts sur _SonarQube_ |                        | X          | Tom BILLET               |
+| Rangement des classes en paquetages    |                        | X          | Toute l'équipe           |
+| Modularisation du projet               |                        | X          | Toute l'équipe           |
